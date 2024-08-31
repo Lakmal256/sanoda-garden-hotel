@@ -1,23 +1,17 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import HeaderBar from "../components/HeaderBar.astro";
 ---
 
 <Layout title="Sanoda Garden Hotel">
-  <section class="container mx-auto">
-    <h1 class="lg:text-8xl font-bold text-center text-blue1">
-      Sanoda Garden Hotel
-    </h1>
-  </section>
+  <main class="bg-[url('/assets/images/pool1.web')] bg-cover">
+    <section class="container mx-auto">
+      <HeaderBar />
+      <h1 class="lg:text-8xl font-bold text-center text-yellow-600">
+        Sanoda Garden Hotel
+      </h1>
+    </section>
+  </main>
 </Layout>
 
-<style>
-  main {
-    margin: auto;
-    padding: 1rem;
-    width: 800px;
-    max-width: calc(100% - 2rem);
-    color: white;
-    font-size: 20px;
-    line-height: 1.6;
-  }
-</style>
+<style></style>

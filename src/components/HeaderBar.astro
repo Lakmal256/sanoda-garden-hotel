@@ -1,0 +1,54 @@
+---
+import MobileMenu from "./MobileMenu/MobileMenu";
+
+const currentPath = Astro.url.pathname;
+---
+
+<div class="xl:px-0 px-6">
+  <div
+    class="container mx-auto py-8 flex justify-between items-center lg:border-none border-b-2"
+  >
+    <div class="xl:col-span-2 col-span-3">
+      <a href="/">
+        <img src="/assets/icons/logo1.svg" alt="Logo" class="xl:w-72 w-40" />
+      </a>
+    </div>
+    <div class="flex flex-grow justify-end lg:border-b-2">
+      <div class="py-8">
+        <div
+          class="font-medium text-lg text-gray1 leading-6.3 lg:flex hidden justify-items-end gap-x-2"
+        >
+          <a
+            href="/"
+            class={currentPath === "/"
+              ? "bg-orange1 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
+              : "hover:bg-orange1 hover:text-white rounded-lg px-5 py-2 h-fit"}
+            >Home</a
+          >
+          <a
+            href="/facilities"
+            class={currentPath === "/facilities"
+              ? "bg-orange1 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
+              : "hover:bg-orange1 hover:text-white rounded-lg px-5 py-2 h-fit"}
+            >Facilities</a
+          >
+          <a
+            href="/rooms"
+            class={currentPath === "/rooms"
+              ? "bg-orange1 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
+              : "hover:bg-orange1 hover:text-white rounded-lg px-5 py-2 h-fit"}
+            >Rooms</a
+          >
+          <a
+            href="/contact"
+            class={currentPath === "/contact"
+              ? "bg-orange1 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
+              : "hover:bg-orange1 hover:text-white rounded-lg px-5 py-2 h-fit"}
+            >Contact-us</a
+          >
+        </div>
+      </div>
+    </div>
+    <MobileMenu client:load />
+  </div>
+</div>

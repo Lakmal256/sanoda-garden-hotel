@@ -2,11 +2,19 @@
 export default {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
+    fontFamily: {
+      Inter: ["Inter"],
+    },
     extend: {
       container: {
         screens: {
           xl: "1280px",
         },
+      },
+      colors: {
+        blue1: "#143A64",
+        orange1: "#F57200",
+        blue2: "#143A641A",
       },
     },
   },
