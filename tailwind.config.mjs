@@ -8,7 +8,7 @@ export default {
     extend: {
       container: {
         screens: {
-          xl: "1280px",
+          xl: "1440px",
         },
       },
       colors: {

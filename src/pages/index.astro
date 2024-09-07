@@ -4,12 +4,16 @@ import HeaderBar from "../components/HeaderBar.astro";
 ---
 
 <Layout title="Sanoda Garden Hotel">
-  <main class="bg-[url('/assets/images/section1_background.png')] bg-cover">
-    <section class="container mx-auto">
+  <main class="">
+    <section class="bg-[url('/assets/images/home_cover.webp')] bg-cover">
       <HeaderBar />
-      <h1 class="lg:text-8xl font-bold text-center text-yellow-600">
-        Sanoda Garden Hotel
-      </h1>
+      <div class="font-Inter container mx-auto">
+        <h1 class="text-white pt-40 pb-96 lg:px-20 text-5xl">
+          Welcome to
+          <br /><span class="text-9xl font-bold uppercase">Sanoda </span>
+          <br /><span class="text-6xl tracking-widest">Garden Hotel</span>
+        </h1>
+      </div>
     </section>
   </main>
 </Layout>
