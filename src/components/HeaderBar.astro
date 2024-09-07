@@ -24,11 +24,11 @@ const currentPath = Astro.url.pathname;
             >Home</a
           >
           <a
-            href="/facilities"
-            class={currentPath === "/facilities"
+            href="/pool"
+            class={currentPath === "/pool"
               ? "bg-yellow-600 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
               : "hover:bg-yellow-600 hover:text-white rounded-lg px-5 py-2 h-fit"}
-            >Facilities</a
+            >Swimming Pool</a
           >
           <a
             href="/rooms"
@@ -38,11 +38,18 @@ const currentPath = Astro.url.pathname;
             >Rooms</a
           >
           <a
+            href="/wedding"
+            class={currentPath === "/wedding"
+              ? "bg-yellow-600 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
+              : "hover:bg-yellow-600 hover:text-white rounded-lg px-5 py-2 h-fit"}
+            >Wedding Hall</a
+          >
+          <a
             href="/contact"
             class={currentPath === "/contact"
               ? "bg-yellow-600 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
               : "hover:bg-yellow-600 hover:text-white rounded-lg px-5 py-2 h-fit"}
-            >Contact-us</a
+            >Contact us</a
           >
         </div>
       </div>
