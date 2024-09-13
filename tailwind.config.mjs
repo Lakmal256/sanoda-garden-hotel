@@ -13,8 +13,9 @@ export default {
       },
       colors: {
         blue1: "#143A64",
-        orange1: "#F57200",
         blue2: "#143A641A",
+        blue3: "#14274A",
+        orange1: "#F57200",
       },
     },
   },
