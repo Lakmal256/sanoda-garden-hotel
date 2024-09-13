@@ -4,15 +4,63 @@ import HeaderBar from "../components/HeaderBar.astro";
 ---
 
 <Layout title="Sanoda Garden Hotel">
-  <main class="">
+  <main class="font-Inter">
     <section class="bg-[url('/assets/images/home_cover.webp')] bg-cover">
       <HeaderBar />
-      <div class="font-Inter container mx-auto">
+      <div class="container mx-auto">
         <h1 class="text-white pt-40 pb-96 lg:px-20 text-5xl">
           Welcome to
           <br /><span class="text-9xl font-bold uppercase">Sanoda </span>
           <br /><span class="text-6xl tracking-widest">Garden Hotel</span>
         </h1>
+      </div>
+    </section>
+    <section class="py-20">
+      <div class="container mx-auto">
+        <div class="grid grid-cols-2 items-center">
+          <div>
+            <h2 class="text-4xl font-bold text-center">Natural Water Pool</h2>
+          </div>
+          <div>
+            <img
+              class="h-[400px]"
+              src="/assets/images/pool/pool1.webp"
+              alt="pool"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-20">
+      <div class="container mx-auto">
+        <div class="grid grid-cols-2 items-center">
+          <div>
+            <img
+              class="h-[400px]"
+              src="/assets/images/rooms/ac_room.webp"
+              alt="ac room"
+            />
+          </div>
+          <div>
+            <h2 class="text-4xl font-bold text-center">Rooms</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-20">
+      <div class="container mx-auto">
+        <div class="grid grid-cols-2 items-center">
+          <div>
+            <h2 class="text-4xl font-bold text-center">Wedding Hall</h2>
+          </div>
+          <div>
+            <img
+              class=""
+              src="/assets/images/wedding_hall/wedding1.webp"
+              alt="wedding hall"
+            />
+          </div>
+        </div>
       </div>
     </section>
   </main>
