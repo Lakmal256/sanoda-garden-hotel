@@ -12,7 +12,7 @@ export default function MobileMenu() {
     <AnimatePresence>
       <button
         onClick={toggleMenu}
-        className="p-4 border-gray3 rounded-lg border w-fit h-fit hover:bg-gray3 active:bg-gray-50 lg:hidden flex"
+        className="p-4 border-blue-300 rounded-lg border w-fit h-fit hover:bg-blue3 active:bg-gray-50 lg:hidden flex"
       >
         <svg
           width="24"
@@ -36,7 +36,7 @@ export default function MobileMenu() {
       </button>
       <motion.div
         id="myMenu"
-        className="fixed right-0 top-0 bg-blue2 z-50 flex flex-col"
+        className="fixed right-0 top-0 bg-blue3 z-50 flex flex-col"
         initial={{ width: 0, height: 0 }}
         animate={
           menuExpanded
@@ -50,19 +50,25 @@ export default function MobileMenu() {
       >
         <div className="flex  justify-between pt-6">
           <div>
-            <img src="/assets/icons/logo2.png" className="pl-5" />
+            <a href="/">
+              <img
+                src="/assets/images/logo2.png"
+                alt="Logo"
+                className="w-20 pt-5 pl-6"
+              />
+            </a>
           </div>
-          <div className="flex pr-5">
+          <div className="flex pr-6 pt-5">
             <motion.button
               layoutId="header_menu_togglebtn"
               initial={{ opacity: 0 }}
               animate={{ opacity: menuExpanded ? 1 : 0 }}
-              className="closebtn self-center border rounded-md h-fit bg-gray7 text-black p-3 flex justify-center items-center"
+              className="closebtn self-center border rounded-md h-fit bg-blue2 text-black p-3 flex justify-center items-center"
               onClick={() => setMenuExpanded(!menuExpanded)}
             >
               <svg
-                width="20"
-                height="20"
+                width="33"
+                height="33"
                 viewBox="0 0 20 20"
                 fill="white"
                 xmlns="http://www.w3.org/2000/svg"
@@ -75,32 +81,28 @@ export default function MobileMenu() {
             </motion.button>
           </div>
         </div>
-        <div className="p-6 pt-6">
-          <div className="border-b-2 border-gray4"></div>
-        </div>
+
         <div className="container mx-auto overflow-y-auto flex flex-col flex-grow">
-          <ul className="pt-8 font-Satoshi text-white font-bold text-lg leading-6.3 flex flex-col items-center gap-8 text-center">
-            <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
+          <ul className="pt-8 text-white font-bold text-lg flex flex-col items-center gap-8 text-center">
+            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
               <a href="/">Home</a>
             </li>
-            <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
+            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
               <a href="/pool">Swimming Pool</a>
             </li>
-            <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
+            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
               <a href="/rooms">Rooms</a>
             </li>
-            <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
-              <a href="/ihre_ansprechpartner">Ihre Ansprechpartner</a>
-            </li>
-            <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
+
+            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
               <a href="/wedding">Events</a>
             </li>
-            <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
+            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
               <a href="/contact">Contact us</a>
             </li>
           </ul>
           <div className="pt-48">
-            <div className="text-white text-center font-medium text-1.7xl leading-5.2">
+            <div className="text-white text-center font-medium text-2xl">
               Follow Us
             </div>
             <div className="justify-center flex gap-x-16 pt-10">
