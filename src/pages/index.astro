@@ -1,14 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import HeaderBar from "../components/HeaderBar.astro";
+import Footer from "../components/Footer.astro";
 ---
 
 <Layout title="Sanoda Garden Hotel">
   <main class="font-Inter">
-    <section class="bg-[url('/assets/images/home_cover.webp')] bg-cover">
+    <section
+      class="lg:bg-[url('/assets/images/home_cover.webp')] bg-[url('/assets/images/main_door_mobile.webp')] bg-cover"
+    >
       <HeaderBar />
       <div class="container mx-auto">
-        <h1 class="text-white pt-40 pb-96 lg:px-20 px-6 lg:text-5xl text-3xl">
+        <h1
+          class="text-white pt-40 pb-96 lg:px-20 px-6 lg:text-5xl text-3xl lg:text-left text-center"
+        >
           Welcome to
           <br /><span class="lg:text-9xl text-6xl font-bold uppercase"
             >Sanoda
@@ -19,13 +24,22 @@ import HeaderBar from "../components/HeaderBar.astro";
     </section>
     <section class="py-20">
       <div class="container mx-auto">
-        <div class="grid lg:grid-cols-2 items-center lg:space-x-20 place-items-center px-6">
+        <div
+          class="grid lg:grid-cols-2 items-center lg:space-x-20 place-items-center px-6"
+        >
           <div class="mt-0">
             <h2 class="lg:text-4xl text-3xl font-bold text-center">
               Natural Water Pool
             </h2>
-            <p class="font-roboto mt-10 lg:mb-0 mb-10 text-center text-gray-700 container mx-auto lg:text-xl text-base">
-              Our natural water pool is a hidden gem—a shimmering oasis nestled amidst ancient trees. Imagine dipping into cool, spring-fed waters, surrounded by lush foliage. Here, you’ll find the pure embrace of nature, inviting you to reconnect with the elements. Whether you’re doing laps or simply floating, this pool promises an experience like no other
+            <p
+              class="font-roboto mt-10 lg:mb-0 mb-10 text-center text-gray-700 container mx-auto lg:text-xl text-base"
+            >
+              Our natural water pool is a hidden gem—a shimmering oasis nestled
+              amidst ancient trees. Imagine dipping into cool, spring-fed
+              waters, surrounded by lush foliage. Here, you’ll find the pure
+              embrace of nature, inviting you to reconnect with the elements.
+              Whether you’re doing laps or simply floating, this pool promises
+              an experience like no other
             </p>
           </div>
           <div>
@@ -40,7 +54,9 @@ import HeaderBar from "../components/HeaderBar.astro";
     </section>
     <section class="">
       <div class="container mx-auto">
-        <div class="grid lg:grid-cols-2 items-center lg:space-x-20 place-items-center px-6">
+        <div
+          class="grid lg:grid-cols-2 items-center lg:space-x-20 place-items-center px-6"
+        >
           <div>
             <img
               class="h-[400px]"
@@ -50,8 +66,15 @@ import HeaderBar from "../components/HeaderBar.astro";
           </div>
           <div class="lg:order-last order-first">
             <h2 class="lg:text-4xl text-3xl font-bold text-center">Rooms</h2>
-            <p class="font-roboto mt-10 lg:mb-0 mb-10 text-center text-gray-700 container mx-auto lg:text-xl text-base">
-              Each room at our hotel is a sanctuary—a blend of comfort and aesthetics. Picture waking up to soft sunlight filtering through floor-to-ceiling windows. Our rooms tell stories: cozy nooks for solo travelers, spacious suites for families, and balconies that frame breathtaking sunsets. Rest, rejuvenate, and let the ambiance weave its magic.
+            <p
+              class="font-roboto mt-10 lg:mb-0 mb-10 text-center text-gray-700 container mx-auto lg:text-xl text-base"
+            >
+              Each room at our hotel is a sanctuary—a blend of comfort and
+              aesthetics. Picture waking up to soft sunlight filtering through
+              floor-to-ceiling windows. Our rooms tell stories: cozy nooks for
+              solo travelers, spacious suites for families, and balconies that
+              frame breathtaking sunsets. Rest, rejuvenate, and let the ambiance
+              weave its magic.
             </p>
           </div>
         </div>
@@ -59,13 +82,22 @@ import HeaderBar from "../components/HeaderBar.astro";
     </section>
     <section>
       <div class="container mx-auto">
-        <div class="grid lg:grid-cols-2 items-center lg:space-x-20 place-items-center px-6">
+        <div
+          class="grid lg:grid-cols-2 items-center lg:space-x-20 place-items-center px-6"
+        >
           <div>
             <h2 class="lg:text-4xl text-3xl font-bold text-center">
               Wedding Hall
             </h2>
-            <p class="font-roboto mt-10 lg:mb-0 mb-10 text-center text-gray-700 container mx-auto lg:text-xl text-base">
-              Step into our enchanting wedding hall—a canvas for love stories. Vaulted ceilings adorned with crystal chandeliers create an ethereal atmosphere. Customize the space to reflect your vision: fairy lights, floral arches, or minimalist elegance. As vows are exchanged under the grand dome, hearts swell, and memories are etched forever.
+            <p
+              class="font-roboto mt-10 lg:mb-0 mb-10 text-center text-gray-700 container mx-auto lg:text-xl text-base"
+            >
+              Step into our enchanting wedding hall—a canvas for love stories.
+              Vaulted ceilings adorned with crystal chandeliers create an
+              ethereal atmosphere. Customize the space to reflect your vision:
+              fairy lights, floral arches, or minimalist elegance. As vows are
+              exchanged under the grand dome, hearts swell, and memories are
+              etched forever.
             </p>
           </div>
           <div>
@@ -78,29 +110,8 @@ import HeaderBar from "../components/HeaderBar.astro";
         </div>
       </div>
     </section>
-    <footer class="bg-blue3 py-20">
-      <div
-        class="grid md:grid-cols-4 container mx-auto items-center text-white md:text-left text-center place-items-center gap-y-4"
-      >
-        <div>
-          <a href="/">
-            <img src="/assets/images/logo2.png" alt="Logo" class="w-20" />
-          </a>
-        </div>
-        <div class="">
-          <a href="/contact" class="font-bold">Contact Us</a>
-          <h4 class="py-2">
-            Sanoda Garden Hotel <br />
-            Alimunadeniya, Yatadolawatta,<br />
-            Mathugama. <br />077-8536013
-          </h4>
-        </div>
-        <div>
-          <h4 class="py-2 font-bold">Find Us</h4>
-          <a href="#">Facebook</a><br />
-          <a href="#">Tiktok</a>
-        </div>
-      </div>
+    <footer>
+      <Footer />
     </footer>
   </main>
 </Layout>
