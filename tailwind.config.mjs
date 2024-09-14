@@ -4,6 +4,7 @@ export default {
   theme: {
     fontFamily: {
       Inter: ["Inter"],
+      roboto: ["Roboto"],
     },
     extend: {
       container: {

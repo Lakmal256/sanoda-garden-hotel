@@ -17,6 +17,9 @@ const { title } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <slot />
   </body>
 </html>
@@ -30,4 +33,10 @@ const { title } = Astro.props;
     src: url("/assets/fonts/Inter-VariableFont_slnt,wght.ttf")
       format("truetype");
   }
+
+  .roboto-condensed {
+                       font-family: "Roboto Condensed", sans-serif;
+                       font-optical-sizing: auto;
+                       font-style: normal;
+                     }
 </style>
