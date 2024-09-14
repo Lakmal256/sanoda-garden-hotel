@@ -54,7 +54,7 @@ export default function MobileMenu() {
               <img
                 src="/assets/images/logo2.png"
                 alt="Logo"
-                className="w-20 pt-5 pl-6"
+                className="w-28 pt-5 pl-6"
               />
             </a>
           </div>
@@ -83,7 +83,7 @@ export default function MobileMenu() {
         </div>
 
         <div className="container mx-auto overflow-y-auto flex flex-col flex-grow">
-          <ul className="pt-8 text-white font-bold text-lg flex flex-col items-center gap-8 text-center">
+          <ul className="pt-16 text-white font-bold text-2xl flex flex-col items-center gap-8 text-center">
             <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
               <a href="/">Home</a>
             </li>
@@ -101,21 +101,21 @@ export default function MobileMenu() {
               <a href="/contact">Contact us</a>
             </li>
           </ul>
-          <div className="pt-48">
+          <div className="pt-32">
             <div className="text-white text-center font-medium text-2xl">
               Follow Us
             </div>
             <div className="justify-center flex gap-x-16 pt-10">
               <a href="#">
                 {" "}
-                <img src="/assets/icons/facebook_icon.svg" className="" />
+                <img src="/assets/icons/facebook.svg" className="" />
               </a>
               <a href="#">
                 {" "}
-                <img src="/assets/icons/twitter_icon.svg" className="" />
+                <img src="/assets/icons/tiktok.svg" className="" />
               </a>
               <a href="#">
-                <img src="/assets/icons/instagram_icon.svg" className="" />
+                <img src="/assets/icons/instagram.svg" className="" />
               </a>
             </div>
           </div>
