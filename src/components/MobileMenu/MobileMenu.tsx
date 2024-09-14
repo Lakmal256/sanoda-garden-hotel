@@ -84,16 +84,19 @@ export default function MobileMenu() {
               <a href="/">Home</a>
             </li>
             <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
-              <a href="/lehrbetriebe">Für Lehrbetriebe</a>
+              <a href="/pool">Swimming Pool</a>
             </li>
             <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
-              <a href="/schulen">Für Schulen</a>
+              <a href="/rooms">Rooms</a>
             </li>
             <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
               <a href="/ihre_ansprechpartner">Ihre Ansprechpartner</a>
             </li>
             <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
-              <a href="/impressum">Impressum</a>
+              <a href="/wedding">Events</a>
+            </li>
+            <li className="hover:bg-orange1 hover:text-white rounded-lg px-4 py-2 h-fit">
+              <a href="/contact">Contact us</a>
             </li>
           </ul>
           <div className="pt-48">
