@@ -8,18 +8,22 @@ import HeaderBar from "../components/HeaderBar.astro";
     <section class="bg-[url('/assets/images/home_cover.webp')] bg-cover">
       <HeaderBar />
       <div class="container mx-auto">
-        <h1 class="text-white pt-40 pb-96 lg:px-20 text-5xl">
+        <h1 class="text-white pt-40 pb-96 lg:px-20 px-6 lg:text-5xl text-3xl">
           Welcome to
-          <br /><span class="text-9xl font-bold uppercase">Sanoda </span>
-          <br /><span class="text-6xl tracking-widest">Garden Hotel</span>
+          <br /><span class="lg:text-9xl text-6xl font-bold uppercase"
+            >Sanoda
+          </span>
+          <br /><span class="lg:text-6xl tracking-widest">Garden Hotel</span>
         </h1>
       </div>
     </section>
     <section class="py-20">
       <div class="container mx-auto">
-        <div class="grid grid-cols-2 items-center">
+        <div class="grid lg:grid-cols-2 items-center">
           <div>
-            <h2 class="text-4xl font-bold text-center">Natural Water Pool</h2>
+            <h2 class="lg:text-4xl text-3xl font-bold text-center">
+              Natural Water Pool
+            </h2>
           </div>
           <div>
             <img
@@ -33,7 +37,7 @@ import HeaderBar from "../components/HeaderBar.astro";
     </section>
     <section class="py-20">
       <div class="container mx-auto">
-        <div class="grid grid-cols-2 items-center">
+        <div class="grid lg:grid-cols-2 items-center">
           <div>
             <img
               class="h-[400px]"
@@ -41,17 +45,19 @@ import HeaderBar from "../components/HeaderBar.astro";
               alt="ac room"
             />
           </div>
-          <div>
-            <h2 class="text-4xl font-bold text-center">Rooms</h2>
+          <div class="lg:order-last order-first">
+            <h2 class="lg:text-4xl text-3xl font-bold text-center">Rooms</h2>
           </div>
         </div>
       </div>
     </section>
     <section class="py-20">
       <div class="container mx-auto">
-        <div class="grid grid-cols-2 items-center">
+        <div class="grid lg:grid-cols-2 items-center">
           <div>
-            <h2 class="text-4xl font-bold text-center">Wedding Hall</h2>
+            <h2 class="lg:text-4xl text-3xl font-bold text-center">
+              Wedding Hall
+            </h2>
           </div>
           <div>
             <img
@@ -64,7 +70,9 @@ import HeaderBar from "../components/HeaderBar.astro";
       </div>
     </section>
     <footer class="bg-blue3 py-20">
-      <div class="grid grid-cols-4 container mx-auto items-center text-white">
+      <div
+        class="grid md:grid-cols-4 container mx-auto items-center text-white md:text-left text-center place-items-center gap-y-4"
+      >
         <div>
           <a href="/">
             <img src="/assets/images/logo2.png" alt="Logo" class="w-20" />
