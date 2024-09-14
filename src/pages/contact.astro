@@ -1,3 +1,21 @@
-<section>
-  <h1>Contact-us</h1>
-</section>
+---
+import Layout from "../layouts/Layout.astro";
+import HeaderBar from "../components/HeaderBar.astro";
+---
+
+<Layout title="Sanoda Garden Hotel">
+  <main class="">
+    <section class="bg-[url('/assets/images/home_header.webp')] bg-cover">
+      <HeaderBar />
+      <div class="font-Inter container mx-auto">
+        <h1 class="text-white pt-40 pb-96 lg:px-20 px-6 lg:text-5xl text-3xl">
+          Welcome to
+          <br /><span class="lg:text-9xl text-6xl font-bold uppercase"
+            >Sanoda
+          </span>
+          <br /><span class="lg:text-6xl tracking-widest">Garden Hotel</span>
+        </h1>
+      </div>
+    </section>
+  </main>
+</Layout>
