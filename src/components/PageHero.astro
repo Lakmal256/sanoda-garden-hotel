@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import type { SiteImage } from "../data/images";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  image: SiteImage;
+  breadcrumb: string;
+}
+
+const { eyebrow, title, subtitle, image, breadcrumb } = Astro.props;
+---
+
+<section class="relative flex min-h-[54vh] items-end overflow-hidden bg-forest-950 pb-16 pt-32 sm:min-h-[58vh] lg:pb-20">
+  <div class="absolute inset-0">
+    <Image
+      src={image.src}
+      alt={image.alt}
+      widths={[800, 1400, 1920]}
+      sizes="100vw"
+      class="h-full w-full animate-gentle-zoom object-cover"
+      style={image.objectPosition ? `object-position: ${image.objectPosition}` : undefined}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/55 to-forest-950/40"></div>
+  </div>
+
+  <div class="container relative z-10">
+    <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-cream-200/75">
+      <a href="/" class="transition hover:text-gold-300">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-gold-300">{breadcrumb}</span>
+    </nav>
+
+    <div class="max-w-3xl space-y-4 animate-fade-up">
+      <p class="eyebrow-light">{eyebrow}</p>
+      <h1 class="font-serif text-4xl font-semibold leading-[1.08] text-cream-50 sm:text-5xl lg:text-6xl">
+        {title}
+      </h1>
+      <p class="max-w-2xl text-base leading-relaxed text-cream-200/90 sm:text-lg">
+        {subtitle}
+      </p>
+    </div>
+  </div>
+</section>

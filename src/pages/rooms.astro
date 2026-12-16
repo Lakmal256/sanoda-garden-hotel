@@ -1,29 +1,170 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import HeaderBar from "../components/HeaderBar.astro";
-import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import PackagesShowcase from "../components/PackagesShowcase";
+import { siteImages } from "../data/images";
+import { hotelInfo, buildWhatsAppLink } from "../data/hotel";
+
+const acWhatsapp = buildWhatsAppLink(
+  "Hello Sanado Garden Hotel, I would like to enquire about booking a spacious AC Room."
+);
+const nonAcWhatsapp = buildWhatsAppLink(
+  "Hello Sanado Garden Hotel, I would like to enquire about booking a spacious Non-AC Room."
+);
 ---
 
-<Layout title="Sanoda Garden Hotel">
-  <main class="">
-    <section
-      class="lg:bg-[url('/assets/images/room_cover2.webp')] bg-[url('/assets/images/main_door_mobile.webp')] bg-cover"
-    >
-      <HeaderBar />
-      <div class="font-Inter container mx-auto">
-        <h1
-          class="text-white pt-40 pb-96 lg:px-20 px-6 lg:text-5xl text-3xl lg:text-left text-center"
-        >
-          Welcome to
-          <br /><span class="lg:text-9xl text-6xl font-bold uppercase"
-            >Sanoda
-          </span>
-          <br /><span class="lg:text-6xl tracking-widest">Garden Hotel</span>
-        </h1>
+<Layout
+  title={`Rooms & Accommodation — ${hotelInfo.name}`}
+  description="Spacious air-conditioned and non-air-conditioned rooms surrounded by nature at Sanado Garden Hotel in Mathugama."
+>
+  <PageHero
+    eyebrow="Accommodation"
+    title="Spacious Rooms Surrounded by Nature"
+    subtitle="Unwind in peaceful air-conditioned and non-air-conditioned rooms with open garden surroundings, warm hospitality, and easy access to our swimming pool."
+    image={siteImages.hero.roomsBanner}
+    breadcrumb="Rooms"
+  />
+
+  <!-- Room Categories Breakdown -->
+  <section class="py-20 sm:py-24">
+    <div class="container space-y-20">
+      <!-- AC Rooms -->
+      <div id="ac-rooms" class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7" data-reveal="left">
+          <div class="overflow-hidden rounded-3xl shadow-soft sm:col-span-2">
+            <Image
+              src={siteImages.rooms.acPremium.src}
+              alt={siteImages.rooms.acPremium.alt}
+              widths={[700, 1100]}
+              sizes="(max-width: 1024px) 100vw, 55vw"
+              class="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          </div>
+          <div class="overflow-hidden rounded-2xl shadow-soft">
+            <Image
+              src={siteImages.rooms.acComfort.src}
+              alt={siteImages.rooms.acComfort.alt}
+              widths={[450, 700]}
+              sizes="(max-width: 1024px) 50vw, 28vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div class="overflow-hidden rounded-2xl shadow-soft">
+            <Image
+              src={siteImages.rooms.acAngle.src}
+              alt={siteImages.rooms.acAngle.alt}
+              widths={[450, 700]}
+              sizes="(max-width: 1024px) 50vw, 28vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-5 lg:col-span-5" data-reveal="right">
+          <p class="eyebrow">Air-Conditioned Category</p>
+          <h2 class="section-heading">Spacious AC Rooms</h2>
+          <p class="text-base leading-relaxed text-charcoal-600">
+            Our air-conditioned rooms offer cool, quiet comfort with generous
+            floor space, warm wooden furnishings, and easy access to the
+            swimming pool and outdoor garden—ideal for couples, families, and
+            wedding guests.
+          </p>
+          <ul class="space-y-2.5 text-sm text-charcoal-800">
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Individual air conditioning &amp; comfortable bedding
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Spacious room layout suitable for couples &amp; families
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Access to outdoor garden &amp; swimming pool packages
+            </li>
+          </ul>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href={acWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Enquire AC Room
+            </a>
+            <a href="#room-packages" class="btn-outline-dark">
+              View Packages
+            </a>
+          </div>
+        </div>
       </div>
-    </section>
-    <footer>
-      <Footer />
-    </footer>
-  </main>
+
+      <!-- Non-AC Rooms -->
+      <div id="non-ac-rooms" class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="space-y-5 lg:order-first lg:col-span-5" data-reveal="left">
+          <p class="eyebrow">Naturally Ventilated Category</p>
+          <h2 class="section-heading">Spacious Non-AC Rooms</h2>
+          <p class="text-base leading-relaxed text-charcoal-600">
+            Designed to welcome the natural green breezes of Mathugama, our
+            spacious non-air-conditioned rooms provide a bright, peaceful space
+            with tiled flooring, clean comfort, and direct connection to the
+            tranquil garden grounds.
+          </p>
+          <ul class="space-y-2.5 text-sm text-charcoal-800">
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Airy, naturally ventilated spacious room
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Clean double bed, dressing mirror &amp; storage space
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Peaceful surroundings &amp; complimentary parking
+            </li>
+          </ul>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href={nonAcWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Enquire Non-AC Room
+            </a>
+            <a href="#room-packages" class="btn-outline-dark">
+              View Packages
+            </a>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl shadow-soft lg:col-span-7" data-reveal="right">
+          <Image
+            src={siteImages.rooms.nonAc.src}
+            alt={siteImages.rooms.nonAc.alt}
+            widths={[700, 1100]}
+            sizes="(max-width: 1024px) 100vw, 55vw"
+            class="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Room Packages -->
+  <section id="room-packages" class="bg-cream-200/60 py-20 sm:py-24">
+    <div class="container">
+      <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+        <p class="eyebrow justify-center">Room Packages</p>
+        <h2 class="section-heading mt-3">Choose Your Ideal Stay</h2>
+        <p class="mt-4 text-base text-charcoal-600">
+          Compare our three sample accommodation packages and contact our team
+          to confirm availability for your dates.
+        </p>
+      </div>
+      <PackagesShowcase client:visible initialCategory="rooms" showTabs={false} />
+    </div>
+  </section>
 </Layout>

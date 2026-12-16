@@ -1,29 +1,110 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import HeaderBar from "../components/HeaderBar.astro";
-import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import PackagesShowcase from "../components/PackagesShowcase";
+import { siteImages } from "../data/images";
+import { hotelInfo, buildWhatsAppLink } from "../data/hotel";
+
+const poolWhatsapp = buildWhatsAppLink(
+  "Hello Sanado Garden Hotel, I would like to book or enquire about your Swimming Pool packages."
+);
 ---
 
-<Layout title="Sanoda Garden Hotel">
-  <main class="">
-    <section
-      class="lg:bg-[url('/assets/images/contact_cover.webp')] bg-[url('/assets/images/main_door_mobile.webp')] bg-cover"
-    >
-      <HeaderBar />
-      <div class="font-Inter container mx-auto">
-        <h1
-          class="text-white pt-40 pb-96 lg:px-20 px-6 lg:text-5xl text-3xl lg:text-left text-center"
-        >
-          Welcome to
-          <br /><span class="lg:text-9xl text-6xl font-bold uppercase"
-            >Sanoda
-          </span>
-          <br /><span class="lg:text-6xl tracking-widest">Garden Hotel</span>
-        </h1>
+<Layout
+  title={`Swimming Pool — ${hotelInfo.name}`}
+  description="Enjoy the large outdoor swimming pool surrounded by tropical trees and garden lawns at Sanado Garden Hotel, Mathugama."
+>
+  <PageHero
+    eyebrow="Signature Experience"
+    title="A Large Swimming Pool Framed by Nature"
+    subtitle="Dive into refreshing waters bordered by coconut palms, shaded garden seating, and lush greenery—ideal for solo swims, family day-outs, and group gatherings."
+    image={siteImages.hero.poolBanner}
+    breadcrumb="Swimming Pool"
+  />
+
+  <!-- Visual Showcase -->
+  <section class="py-20 sm:py-24">
+    <div class="container">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-5" data-reveal="left">
+          <p class="eyebrow">Poolside Sanctuary</p>
+          <h2 class="section-heading">
+            Refresh, Relax &amp; Unwind Outdoors
+          </h2>
+          <p class="text-base leading-relaxed text-charcoal-600">
+            Our spacious outdoor swimming pool is one of the most loved
+            highlights of Sanado Garden Hotel. Surrounded by mature palms, green
+            lawns, and a shaded garden pavilion, it offers a tranquil setting
+            away from crowded resorts.
+          </p>
+          <p class="text-base leading-relaxed text-charcoal-600">
+            Whether you are staying overnight in our rooms or visiting for a
+            family or group day-out, our team ensures a clean, welcoming, and
+            relaxing poolside atmosphere.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href={poolWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Reserve Pool Access
+            </a>
+            <a href="#pool-packages" class="btn-outline-dark">
+              View Pool Packages
+            </a>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7" data-reveal="right">
+          <div class="overflow-hidden rounded-3xl shadow-soft sm:col-span-2">
+            <Image
+              src={siteImages.pool.featured.src}
+              alt={siteImages.pool.featured.alt}
+              widths={[700, 1200]}
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              class="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+          <div class="overflow-hidden rounded-2xl shadow-soft">
+            <Image
+              src={siteImages.pool.secondary.src}
+              alt={siteImages.pool.secondary.alt}
+              widths={[450, 750]}
+              sizes="(max-width: 1024px) 50vw, 30vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div class="overflow-hidden rounded-2xl shadow-soft">
+            <Image
+              src={siteImages.pool.wide.src}
+              alt={siteImages.pool.wide.alt}
+              widths={[450, 750]}
+              sizes="(max-width: 1024px) 50vw, 30vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+        </div>
       </div>
-    </section>
-    <footer>
-      <Footer />
-    </footer>
-  </main>
+    </div>
+  </section>
+
+  <!-- Pool Packages -->
+  <section id="pool-packages" class="bg-cream-200/60 py-20 sm:py-24">
+    <div class="container">
+      <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+        <p class="eyebrow justify-center">Swimming Pool Packages</p>
+        <h2 class="section-heading mt-3">
+          Individual, Family &amp; Group Pool Options
+        </h2>
+        <p class="mt-4 text-base text-charcoal-600">
+          Select from our three sample swimming pool packages or contact us for
+          custom group day-out arrangements.
+        </p>
+      </div>
+      <PackagesShowcase client:visible initialCategory="pool" showTabs={false} />
+    </div>
+  </section>
 </Layout>

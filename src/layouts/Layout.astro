@@ -1,42 +1,72 @@
 ---
+import "../styles/global.css";
+import HeaderBar from "../components/HeaderBar.astro";
+import Footer from "../components/Footer.astro";
+import { hotelInfo } from "../data/hotel";
+
 interface Props {
-  title: string;
+  title?: string;
+  description?: string;
+  transparentHeader?: boolean;
 }
 
-const { title } = Astro.props;
+const {
+  title = `${hotelInfo.name} — Nature Retreat, Pool & Wedding Venue in Mathugama`,
+  description = hotelInfo.description,
+  transparentHeader = true,
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Astro description" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#173326" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <slot />
+  <body class="bg-cream-100 text-charcoal-900 selection:bg-forest-900 selection:text-cream-50">
+    <HeaderBar transparentHeader={transparentHeader} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const revealElements = document.querySelectorAll("[data-reveal]");
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealElements.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                const delay = el.dataset.revealDelay;
+                if (delay) {
+                  el.style.transitionDelay = `${delay}ms`;
+                }
+                el.classList.add("is-visible");
+                observer.unobserve(el);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+      }
+    </script>
   </body>
 </html>
-<style is:global>
-  @tailwind base;
-  @tailwind components;
-  @tailwind utilities;
-
-  @font-face {
-    font-family: "Inter";
-    src: url("/assets/fonts/Inter-VariableFont_slnt,wght.ttf")
-      format("truetype");
-  }
-
-  .roboto-condensed {
-                       font-family: "Roboto Condensed", sans-serif;
-                       font-optical-sizing: auto;
-                       font-style: normal;
-                     }
-</style>

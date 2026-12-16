@@ -1,119 +1,702 @@
 ---
+import { Image, getImage } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import HeaderBar from "../components/HeaderBar.astro";
-import Footer from "../components/Footer.astro";
+import PackagesShowcase from "../components/PackagesShowcase";
+import PhotoGallery from "../components/PhotoGallery";
+import {
+  hotelInfo,
+  buildWhatsAppLink,
+  natureHighlights,
+} from "../data/hotel";
+import {
+  siteImages,
+  galleryImages,
+  galleryCategories,
+  type GalleryItem,
+} from "../data/images";
+import { poolPackages } from "../data/packages";
+
+const optimizedGallery: GalleryItem[] = await Promise.all(
+  galleryImages.map(async (item) => {
+    const optimized = await getImage({
+      src: item.image,
+      width: 1280,
+      format: "webp",
+    });
+    return {
+      id: item.id,
+      src: optimized.src,
+      width: item.image.width,
+      height: item.image.height,
+      alt: item.alt,
+      caption: item.caption,
+      category: item.category,
+    };
+  })
+);
+
+const heroWhatsapp = buildWhatsAppLink(
+  "Hello Sanado Garden Hotel, I would like to enquire about a stay or event booking."
+);
+const poolWhatsapp = buildWhatsAppLink(
+  "Hello Sanado Garden Hotel, I would like to enquire about your Swimming Pool packages."
+);
+const weddingWhatsapp = buildWhatsAppLink(
+  "Hello Sanado Garden Hotel, I would like to enquire about your Wedding Hall or Function Hall."
+);
 ---
 
-<Layout title="Sanoda Garden Hotel">
-  <main class="font-Inter">
-    <section
-      class="lg:bg-[url('/assets/images/home_cover.webp')] bg-[url('/assets/images/main_door_mobile.webp')] bg-cover"
-    >
-      <HeaderBar />
-      <div class="container mx-auto">
-        <h1
-          class="text-white pt-40 pb-96 lg:px-20 px-6 lg:text-5xl text-3xl lg:text-left text-center"
-        >
-          Welcome to
-          <br /><span class="lg:text-9xl text-6xl font-bold uppercase"
-            >Sanoda
-          </span>
-          <br /><span class="lg:text-6xl tracking-widest">Garden Hotel</span>
-        </h1>
-      </div>
-    </section>
-    <section class="py-20">
-      <div class="container mx-auto">
-        <div
-          class="grid lg:grid-cols-2 items-center lg:space-x-20 place-items-center px-6"
-        >
-          <div class="mt-0">
-            <h2 class="lg:text-4xl text-3xl font-bold text-center">
-              Natural Water Pool
-            </h2>
-            <p
-              class="font-roboto mt-10 lg:mb-0 mb-10 text-center text-gray-700 container mx-auto lg:text-xl text-base"
-            >
-              Our natural water pool is a hidden gem—a shimmering oasis nestled
-              amidst ancient trees. Imagine dipping into cool, spring-fed
-              waters, surrounded by lush foliage. Here, you’ll find the pure
-              embrace of nature, inviting you to reconnect with the elements.
-              Whether you’re doing laps or simply floating, this pool promises
-              an experience like no other
-            </p>
-          </div>
-          <div>
-            <img
-              class="h-[400px] bg-cover"
-              src="/assets/images/pool/pool4.webp"
-              alt="pool"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="py-20">
-      <div class="container mx-auto">
-        <div
-          class="grid lg:grid-cols-2 items-center lg:space-x-20 place-items-center px-6"
-        >
-          <div>
-            <img
-              class="h-[400px]"
-              src="/assets/images/rooms/ac_room.webp"
-              alt="ac room"
-            />
-          </div>
-          <div class="lg:order-last order-first">
-            <h2 class="lg:text-4xl text-3xl font-bold text-center">Rooms</h2>
-            <p
-              class="font-roboto mt-10 lg:mb-0 mb-10 text-center text-gray-700 container mx-auto lg:text-xl text-base"
-            >
-              Each room at our hotel is a sanctuary—a blend of comfort and
-              aesthetics. Picture waking up to soft sunlight filtering through
-              floor-to-ceiling windows. Our rooms tell stories: cozy nooks for
-              solo travelers, spacious suites for families, and balconies that
-              frame breathtaking sunsets. Rest, rejuvenate, and let the ambiance
-              weave its magic.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="py-20">
-      <div class="container mx-auto">
-        <div
-          class="grid lg:grid-cols-2 items-center lg:space-x-20 place-items-center px-6"
-        >
-          <div>
-            <h2 class="lg:text-4xl text-3xl font-bold text-center">
-              Wedding Hall
-            </h2>
-            <p
-              class="font-roboto mt-10 lg:mb-0 mb-10 text-center text-gray-700 container mx-auto lg:text-xl text-base"
-            >
-              Step into our enchanting wedding hall—a canvas for love stories.
-              Vaulted ceilings adorned with crystal chandeliers create an
-              ethereal atmosphere. Customize the space to reflect your vision:
-              fairy lights, floral arches, or minimalist elegance. As vows are
-              exchanged under the grand dome, hearts swell, and memories are
-              etched forever.
-            </p>
-          </div>
-          <div>
-            <img
-              class=""
-              src="/assets/images/wedding_hall/wedding1.webp"
-              alt="wedding hall"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-    <footer>
-      <Footer />
-    </footer>
-  </main>
-</Layout>
+<Layout
+  title={`${hotelInfo.name} — Escape to Nature. Experience Comfort.`}
+  description={hotelInfo.description}
+  transparentHeader={true}
+>
+  <!-- A. HERO SECTION -->
+  <section class="relative flex min-h-[94vh] flex-col justify-end overflow-hidden bg-forest-950 pt-28">
+    <div class="absolute inset-0">
+      <Image
+        src={siteImages.hero.homeMain.src}
+        alt={siteImages.hero.homeMain.alt}
+        widths={[800, 1400, 2000]}
+        sizes="100vw"
+        class="h-full w-full animate-gentle-zoom object-cover"
+        style={`object-position: ${siteImages.hero.homeMain.objectPosition}`}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-forest-950/65 via-forest-950/45 to-forest-950/88"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-950/75 via-forest-950/30 to-transparent"></div>
+    </div>
 
-<style></style>
+    <div class="container relative z-10 pb-12 pt-16 sm:pb-16 lg:pb-20">
+      <div class="max-w-3xl space-y-6 animate-fade-up">
+        <p class="eyebrow-light">
+          <span class="h-px w-8 bg-gold-400"></span>
+          Mathugama, Sri Lanka
+        </p>
+
+        <h1 class="font-serif text-4xl font-semibold leading-[1.06] text-cream-50 sm:text-6xl lg:text-7xl">
+          Escape to Nature.<br />
+          <span class="italic font-normal text-gold-200">Experience Comfort.</span>
+        </h1>
+
+        <p class="max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg">
+          Welcome to <strong class="font-semibold text-cream-50">Sanado Garden Hotel</strong>—a
+          peaceful garden sanctuary framed by mountain views, lush tea, coconut, and
+          rubber trees, a large outdoor swimming pool, spacious rooms, and elegant
+          celebration halls.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="/rooms" class="btn-gold">
+            Explore Our Rooms
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#facilities" class="btn-outline-light">
+            Discover Our Facilities
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Highlights Bar -->
+      <div class="mt-14 grid grid-cols-2 gap-4 border-t border-cream-50/15 pt-7 sm:grid-cols-4 lg:mt-20">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">
+            Centerpiece
+          </p>
+          <p class="mt-1 font-serif text-lg text-cream-50 sm:text-xl">
+            Large Swimming Pool
+          </p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">
+            Accommodation
+          </p>
+          <p class="mt-1 font-serif text-lg text-cream-50 sm:text-xl">
+            AC &amp; Non-AC Rooms
+          </p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">
+            Celebrations
+          </p>
+          <p class="mt-1 font-serif text-lg text-cream-50 sm:text-xl">
+            Wedding &amp; Function Halls
+          </p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">
+            Surroundings
+          </p>
+          <p class="mt-1 font-serif text-lg text-cream-50 sm:text-xl">
+            Garden &amp; Mountain Views
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B. WELCOME / ABOUT SECTION -->
+  <section id="about" class="py-20 sm:py-24 lg:py-32">
+    <div class="container">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="relative lg:col-span-6" data-reveal="left">
+          <div class="overflow-hidden rounded-3xl shadow-elevated">
+            <Image
+              src={siteImages.about.primary.src}
+              alt={siteImages.about.primary.alt}
+              widths={[600, 1000]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-4 sm:absolute sm:-bottom-8 sm:-right-6 sm:mt-0 sm:block sm:w-48">
+            <div class="overflow-hidden rounded-2xl border-4 border-cream-100 shadow-elevated">
+              <Image
+                src={siteImages.about.secondary.src}
+                alt={siteImages.about.secondary.alt}
+                widths={[360, 540]}
+                sizes="200px"
+                class="aspect-[4/5] w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-col justify-center rounded-2xl bg-forest-900 p-5 text-cream-50 sm:hidden">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">
+                Yatadolawatta
+              </p>
+              <p class="mt-1 font-serif text-xl">Peaceful Green Retreat</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6 lg:col-span-6 lg:pl-4" data-reveal="right">
+          <p class="eyebrow">Welcome to Sanado Garden Hotel</p>
+          <h2 class="section-heading">
+            A Tranquil Garden Retreat Wrapped in Green Hills
+          </h2>
+          <p class="text-base leading-relaxed text-charcoal-600">
+            Tucked away in the peaceful greenery of Yatadolawatta, Mathugama,
+            Sanado Garden Hotel brings together warm Sri Lankan hospitality and
+            the unhurried calm of nature. Framed by tea, coconut, and rubber
+            trees with scenic mountain views, our grounds offer a refreshing
+            escape from everyday rush.
+          </p>
+          <p class="text-base leading-relaxed text-charcoal-600">
+            Whether you are planning a relaxing family holiday, a quiet couple’s
+            stay, a refreshing poolside day-out, a grand wedding reception, or a
+            corporate function, every space is designed for comfort and
+            memorable moments.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="rounded-2xl bg-cream-50 p-4 ring-1 ring-sand-200">
+              <p class="font-serif text-2xl font-semibold text-forest-900">
+                Nature First
+              </p>
+              <p class="mt-1 text-xs leading-relaxed text-charcoal-600">
+                Surrounded by tea, coconut, rubber, and tropical garden trees.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-cream-50 p-4 ring-1 ring-sand-200">
+              <p class="font-serif text-2xl font-semibold text-forest-900">
+                Every Occasion
+              </p>
+              <p class="mt-1 text-xs leading-relaxed text-charcoal-600">
+                Tailored for families, couples, weddings, parties &amp; corporate events.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="/contact" class="btn-primary">Plan Your Visit</a>
+            <a
+              href={heroWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline-dark"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. ACCOMMODATION SECTION -->
+  <section id="facilities" class="bg-cream-200/60 py-20 sm:py-24 lg:py-28">
+    <div class="container">
+      <div
+        class="mx-auto mb-14 max-w-2xl text-center"
+        data-reveal
+      >
+        <p class="eyebrow justify-center">Accommodation</p>
+        <h2 class="section-heading mt-3">
+          Spacious Rooms Crafted for Restful Stays
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-charcoal-600">
+          Choose between cool air-conditioned comfort or naturally breezy
+          non-air-conditioned rooms—each offering generous space and serene
+          access to our green grounds.
+        </p>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-2">
+        <!-- AC Rooms Card -->
+        <article
+          class="group overflow-hidden rounded-3xl bg-cream-50 shadow-soft ring-1 ring-sand-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated"
+          data-reveal
+        >
+          <div class="relative overflow-hidden">
+            <Image
+              src={siteImages.rooms.acPremium.src}
+              alt={siteImages.rooms.acPremium.alt}
+              widths={[600, 1000]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <span class="absolute left-5 top-5 rounded-full bg-forest-900/90 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-300 backdrop-blur-sm">
+              Air-Conditioned
+            </span>
+          </div>
+
+          <div class="p-7 sm:p-9">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-3xl font-semibold text-forest-900">
+                Spacious AC Rooms
+              </h3>
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-600">
+                From LKR 12,500 *Sample*
+              </p>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-charcoal-600">
+              Generously proportioned air-conditioned rooms offering a calm,
+              cool retreat for couples and families. Available with Comfort Room
+              and Premium Stay packages including swimming pool access.
+            </p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-forest-800">
+              <li class="rounded-full bg-sage-100 px-3 py-1">Air Conditioning</li>
+              <li class="rounded-full bg-sage-100 px-3 py-1">Spacious Interior</li>
+              <li class="rounded-full bg-sage-100 px-3 py-1">Pool &amp; Garden Access</li>
+              <li class="rounded-full bg-sage-100 px-3 py-1">2–4 Guests</li>
+            </ul>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="/rooms#ac-rooms" class="btn-primary">
+                View Details
+              </a>
+              <a href="/#packages" class="btn-outline-dark">
+                See Packages
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Non-AC Rooms Card -->
+        <article
+          class="group overflow-hidden rounded-3xl bg-cream-50 shadow-soft ring-1 ring-sand-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated"
+          data-reveal
+          data-reveal-delay="120"
+        >
+          <div class="relative overflow-hidden">
+            <Image
+              src={siteImages.rooms.nonAc.src}
+              alt={siteImages.rooms.nonAc.alt}
+              widths={[600, 1000]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <span class="absolute left-5 top-5 rounded-full bg-cream-50/92 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest-900 backdrop-blur-sm">
+              Non-Air-Conditioned
+            </span>
+          </div>
+
+          <div class="p-7 sm:p-9">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-3xl font-semibold text-forest-900">
+                Spacious Non-AC Rooms
+              </h3>
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-600">
+                From LKR 7,500 *Sample*
+              </p>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-charcoal-600">
+              Bright, airy non-air-conditioned rooms blessed with cool garden
+              breezes and open tiled interiors—perfect for travelers seeking a
+              comfortable, value-friendly stay close to nature.
+            </p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-forest-800">
+              <li class="rounded-full bg-sage-100 px-3 py-1">Natural Ventilation</li>
+              <li class="rounded-full bg-sage-100 px-3 py-1">Spacious Layout</li>
+              <li class="rounded-full bg-sage-100 px-3 py-1">Garden Access</li>
+              <li class="rounded-full bg-sage-100 px-3 py-1">Up to 2 Guests</li>
+            </ul>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="/rooms#non-ac-rooms" class="btn-primary">
+                View Details
+              </a>
+              <a href="/#packages" class="btn-outline-dark">
+                See Packages
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. SWIMMING POOL SECTION (Signature Highlight) -->
+  <section class="relative overflow-hidden bg-forest-950 py-20 text-cream-50 sm:py-24 lg:py-32">
+    <div class="container">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-5" data-reveal="left">
+          <p class="eyebrow-light">Signature Highlight</p>
+          <h2 class="section-heading-light">
+            Our Large Outdoor Swimming Pool
+          </h2>
+          <p class="text-base leading-relaxed text-cream-200/85">
+            Set beside tall coconut palms and lush green foliage, our expansive
+            swimming pool is the centerpiece of Sanado Garden Hotel. Enjoy a
+            refreshing morning swim, a relaxing family day-out, or a lively
+            group gathering in pure natural surroundings.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            {
+              poolPackages.map((pkg) => (
+                <div class="flex items-center justify-between gap-4 rounded-2xl border border-cream-50/12 bg-forest-900/70 px-5 py-3.5">
+                  <div>
+                    <p class="font-serif text-lg font-medium text-cream-50">
+                      {pkg.name}
+                    </p>
+                    <p class="text-xs text-cream-200/70">{pkg.capacity}</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-serif text-lg font-semibold text-gold-300">
+                      {pkg.samplePrice}
+                    </p>
+                    <p class="text-[10px] uppercase tracking-wider text-cream-200/60">
+                      Sample Rate
+                    </p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a
+              href={poolWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold"
+            >
+              Book Pool Access
+            </a>
+            <a href="/pool" class="btn-outline-light">
+              Explore Pool Page
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-5 lg:col-span-7" data-reveal="right">
+          <div class="overflow-hidden rounded-3xl ring-1 ring-cream-50/15 shadow-2xl">
+            <Image
+              src={siteImages.pool.featured.src}
+              alt={siteImages.pool.featured.alt}
+              widths={[700, 1200]}
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              class="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-5">
+            <div class="overflow-hidden rounded-2xl ring-1 ring-cream-50/10">
+              <Image
+                src={siteImages.pool.secondary.src}
+                alt={siteImages.pool.secondary.alt}
+                widths={[480, 760]}
+                sizes="(max-width: 1024px) 50vw, 30vw"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <div class="overflow-hidden rounded-2xl ring-1 ring-cream-50/10">
+              <Image
+                src={siteImages.pool.wide.src}
+                alt={siteImages.pool.wide.alt}
+                widths={[480, 760]}
+                sizes="(max-width: 1024px) 50vw, 30vw"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. WEDDING & FUNCTION HALLS SECTION -->
+  <section class="py-20 sm:py-24 lg:py-32">
+    <div class="container">
+      <div class="mx-auto mb-16 max-w-2xl text-center" data-reveal>
+        <p class="eyebrow justify-center">Memorable Celebrations</p>
+        <h2 class="section-heading mt-3">
+          Wedding &amp; Function Halls
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-charcoal-600">
+          Host timeless weddings, family celebrations, and corporate gatherings
+          with dedicated indoor halls paired with our scenic outdoor gardens.
+        </p>
+      </div>
+
+      <div class="space-y-12">
+        <!-- Large Wedding Hall -->
+        <div
+          class="grid items-center gap-8 overflow-hidden rounded-3xl bg-cream-50 p-6 shadow-soft ring-1 ring-sand-200 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10"
+          data-reveal
+        >
+          <div class="overflow-hidden rounded-2xl lg:col-span-6">
+            <Image
+              src={siteImages.weddingHall.primary.src}
+              alt={siteImages.weddingHall.primary.alt}
+              widths={[600, 1000]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              class="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+          </div>
+          <div class="space-y-4 lg:col-span-6">
+            <span class="inline-flex rounded-full bg-gold-200/70 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest-900">
+              Grand Venue • Up to 350+ Guests
+            </span>
+            <h3 class="font-serif text-3xl font-semibold text-forest-900 sm:text-4xl">
+              Large Wedding Hall
+            </h3>
+            <p class="text-sm leading-relaxed text-charcoal-600 sm:text-base">
+              Designed for unforgettable wedding receptions and homecomings, our
+              expansive wedding hall offers customizable seating, an illuminated
+              ceremonial stage, ambient lighting, and effortless access to our
+              lush outdoor garden for wedding photography.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="/wedding#wedding-hall" class="btn-primary">
+                Explore Wedding Hall
+              </a>
+              <a
+                href={weddingWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-dark"
+              >
+                Wedding Enquiry
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Function Hall (Separate Showcase) -->
+        <div
+          class="grid items-center gap-8 overflow-hidden rounded-3xl bg-cream-50 p-6 shadow-soft ring-1 ring-sand-200 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10"
+          data-reveal
+        >
+          <div class="space-y-4 lg:order-first lg:col-span-6">
+            <span class="inline-flex rounded-full bg-sage-100 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest-800">
+              Versatile Venue • 50–200 Guests
+            </span>
+            <h3 class="font-serif text-3xl font-semibold text-forest-900 sm:text-4xl">
+              Function Hall
+            </h3>
+            <p class="text-sm leading-relaxed text-charcoal-600 sm:text-base">
+              An inviting, adaptable hall for birthday parties, anniversaries,
+              engagements, family reunions, and corporate functions. Configure
+              the space for banquet dining, presentations, or festive
+              celebrations with warm hospitality throughout.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="/wedding#function-hall" class="btn-primary">
+                Explore Function Hall
+              </a>
+              <a href="/contact?package=Basic%20Function%20Package" class="btn-outline-dark">
+                Enquire for Events
+              </a>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-2xl lg:col-span-6">
+            <Image
+              src={siteImages.weddingHall.stage.src}
+              alt={siteImages.weddingHall.stage.alt}
+              widths={[600, 1000]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              class="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F. OUTDOOR GARDEN & NATURE SECTION -->
+  <section id="nature" class="bg-sage-50 py-20 sm:py-24 lg:py-28">
+    <div class="container">
+      <div class="grid items-end gap-8 lg:grid-cols-12" data-reveal>
+        <div class="lg:col-span-7">
+          <p class="eyebrow">Outdoor Garden &amp; Surroundings</p>
+          <h2 class="section-heading mt-3">
+            Surrounded by Tea, Coconut, Rubber &amp; Mountain Views
+          </h2>
+        </div>
+        <p class="text-base leading-relaxed text-charcoal-600 lg:col-span-5">
+          Step outside into fresh green air. Our outdoor garden opens out toward
+          rolling plantations and serene mountain silhouettes, making every walk
+          and gathering feel effortlessly peaceful.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-12">
+        <div class="overflow-hidden rounded-3xl shadow-soft lg:col-span-7" data-reveal="left">
+          <Image
+            src={siteImages.garden.poolside.src}
+            alt={siteImages.garden.poolside.alt}
+            widths={[700, 1200]}
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            class="h-full min-h-[300px] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+          />
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-5" data-reveal="right">
+          {
+            natureHighlights.map((item) => (
+              <div class="flex flex-col justify-between rounded-2xl bg-cream-50 p-6 shadow-soft ring-1 ring-sage-200/70">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-sage-100 text-forest-800">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                </span>
+                <div class="mt-4">
+                  <h3 class="font-serif text-xl font-semibold text-forest-900">
+                    {item.title}
+                  </h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-charcoal-600">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. PACKAGES SECTION -->
+  <section id="packages" class="py-20 sm:py-24 lg:py-32">
+    <div class="container">
+      <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+        <p class="eyebrow justify-center">Tailored Packages</p>
+        <h2 class="section-heading mt-3">
+          Rooms, Swimming Pool &amp; Hall Packages
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-charcoal-600">
+          Explore our sample packages across overnight stays, poolside day-outs,
+          and wedding or function hall celebrations.
+        </p>
+      </div>
+
+      <PackagesShowcase client:visible initialCategory="rooms" showTabs={true} />
+    </div>
+  </section>
+
+  <!-- H. PHOTO GALLERY SECTION -->
+  <section id="gallery" class="bg-cream-200/55 py-20 sm:py-24 lg:py-32">
+    <div class="container">
+      <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+        <p class="eyebrow justify-center">Visual Tour</p>
+        <h2 class="section-heading mt-3">
+          Moments Around Sanado Garden Hotel
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-charcoal-600">
+          Browse real views of our swimming pool, rooms, wedding and function
+          halls, outdoor garden, and lush surroundings. Click any photo to view
+          it in full screen.
+        </p>
+      </div>
+
+      <PhotoGallery
+        client:visible
+        items={optimizedGallery}
+        categories={galleryCategories}
+      />
+    </div>
+  </section>
+
+  <!-- I. CONTACT & LOCATION SECTION -->
+  <section id="contact" class="py-20 sm:py-24 lg:py-32">
+    <div class="container">
+      <div class="grid items-stretch gap-8 lg:grid-cols-12">
+        <div
+          class="flex flex-col justify-between rounded-3xl bg-forest-900 p-8 text-cream-50 shadow-elevated sm:p-10 lg:col-span-5"
+          data-reveal="left"
+        >
+          <div class="space-y-5">
+            <p class="eyebrow-light">Reservations &amp; Location</p>
+            <h2 class="section-heading-light">
+              Ready to Plan Your Escape?
+            </h2>
+            <p class="text-sm leading-relaxed text-cream-200/85">
+              Reach out to our team directly by phone or WhatsApp for room
+              availability, swimming pool group bookings, or wedding and
+              function hall visits.
+            </p>
+
+            <div class="space-y-4 border-t border-cream-50/15 pt-5 text-sm">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">
+                  Address
+                </p>
+                <p class="mt-1 text-cream-100">{hotelInfo.address.full}</p>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">
+                  Direct Phone Lines
+                </p>
+                <div class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+                  {
+                    hotelInfo.phones.map((phone) => (
+                      <a
+                        href={phone.href}
+                        class="font-medium text-cream-50 underline decoration-gold-400/50 underline-offset-4 transition hover:text-gold-300"
+                      >
+                        {phone.display}
+                      </a>
+                    ))
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={heroWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold flex-1"
+            >
+              WhatsApp Enquiry
+            </a>
+            <a href="/contact" class="btn-outline-light flex-1">
+              Contact Page
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="overflow-hidden rounded-3xl bg-cream-50 shadow-soft ring-1 ring-sand-200 lg:col-span-7"
+          data-reveal="right"
+        >
+          <iframe
+            title="Sanado Garden Hotel Location Map — Yatadolawatta, Mathugama"
+            src={hotelInfo.maps.embedUrl}
+            class="h-full min-h-[360px] w-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
