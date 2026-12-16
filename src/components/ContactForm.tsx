@@ -29,7 +29,7 @@ export default function ContactForm() {
     setError(null);
 
     const lines = [
-      "Hello Sanado Garden Hotel,",
+      "Hello Sanoda Garden Hotel,",
       `Name: ${name.trim()}`,
       `Phone: ${phone.trim()}`,
       `Enquiry: ${enquiryType}`,
@@ -51,7 +51,7 @@ export default function ContactForm() {
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
         Fill in your details below to send an instant, pre-formatted WhatsApp
-        enquiry directly to the Sanado Garden Hotel reservations team.
+        enquiry directly to the Sanoda Garden Hotel reservations team.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-5" noValidate>

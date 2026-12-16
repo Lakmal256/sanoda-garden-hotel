@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SANADO GARDEN HOTEL — CENTRALIZED PACKAGE DATA (SAMPLE PLACEHOLDERS)
+ * SANODA GARDEN HOTEL — CENTRALIZED PACKAGE DATA (SAMPLE PLACEHOLDERS)
  * ============================================================================
  *
  * Edit package names, descriptions, capacities, included facilities, or sample
@@ -45,7 +45,7 @@ export const roomPackages: HotelPackage[] = [
     priceUnit: "per night (Sample Rate)",
     isSampleRate: true,
     enquiryMessage:
-      "Hello Sanado Garden Hotel, I would like to enquire about the Standard Room Package – Non-AC.",
+      "Hello Sanoda Garden Hotel, I would like to enquire about the Standard Room Package – Non-AC.",
   },
   {
     id: "room-comfort-ac",
@@ -67,7 +67,7 @@ export const roomPackages: HotelPackage[] = [
     isSampleRate: true,
     featured: true,
     enquiryMessage:
-      "Hello Sanado Garden Hotel, I would like to enquire about the Comfort Room Package – AC.",
+      "Hello Sanoda Garden Hotel, I would like to enquire about the Comfort Room Package – AC.",
   },
   {
     id: "room-premium-ac",
@@ -88,7 +88,7 @@ export const roomPackages: HotelPackage[] = [
     priceUnit: "per night (Sample Rate)",
     isSampleRate: true,
     enquiryMessage:
-      "Hello Sanado Garden Hotel, I would like to enquire about the Premium Stay Package – AC.",
+      "Hello Sanoda Garden Hotel, I would like to enquire about the Premium Stay Package – AC.",
   },
 ];
 
@@ -112,7 +112,7 @@ export const poolPackages: HotelPackage[] = [
     priceUnit: "per person (Sample Rate)",
     isSampleRate: true,
     enquiryMessage:
-      "Hello Sanado Garden Hotel, I would like to enquire about the Basic Pool Access package.",
+      "Hello Sanoda Garden Hotel, I would like to enquire about the Basic Pool Access package.",
   },
   {
     id: "pool-family-package",
@@ -134,7 +134,7 @@ export const poolPackages: HotelPackage[] = [
     isSampleRate: true,
     featured: true,
     enquiryMessage:
-      "Hello Sanado Garden Hotel, I would like to enquire about the Family Pool Package.",
+      "Hello Sanoda Garden Hotel, I would like to enquire about the Family Pool Package.",
   },
   {
     id: "pool-group-package",
@@ -155,7 +155,7 @@ export const poolPackages: HotelPackage[] = [
     priceUnit: "per group (Sample Rate)",
     isSampleRate: true,
     enquiryMessage:
-      "Hello Sanado Garden Hotel, I would like to enquire about the Group Pool Package.",
+      "Hello Sanoda Garden Hotel, I would like to enquire about the Group Pool Package.",
   },
 ];
 
@@ -179,7 +179,7 @@ export const hallPackages: HotelPackage[] = [
     priceUnit: "per event (Sample Rate)",
     isSampleRate: true,
     enquiryMessage:
-      "Hello Sanado Garden Hotel, I would like to enquire about the Basic Function Package.",
+      "Hello Sanoda Garden Hotel, I would like to enquire about the Basic Function Package.",
   },
   {
     id: "hall-premium-celebration",
@@ -201,7 +201,7 @@ export const hallPackages: HotelPackage[] = [
     isSampleRate: true,
     featured: true,
     enquiryMessage:
-      "Hello Sanado Garden Hotel, I would like to enquire about the Premium Celebration Package.",
+      "Hello Sanoda Garden Hotel, I would like to enquire about the Premium Celebration Package.",
   },
   {
     id: "hall-luxury-wedding",
@@ -222,7 +222,7 @@ export const hallPackages: HotelPackage[] = [
     priceUnit: "per wedding (Sample Rate)",
     isSampleRate: true,
     enquiryMessage:
-      "Hello Sanado Garden Hotel, I would like to enquire about the Luxury Wedding Package.",
+      "Hello Sanoda Garden Hotel, I would like to enquire about the Luxury Wedding Package.",
   },
 ];
 

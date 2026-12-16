@@ -4,8 +4,8 @@ export interface NavItem {
 }
 
 export const hotelInfo = {
-  name: "Sanado Garden Hotel",
-  shortName: "Sanado",
+  name: "Sanoda Garden Hotel",
+  shortName: "Sanoda",
   tagline: "Escape to Nature. Experience Comfort.",
   description:
     "A peaceful garden retreat surrounded by lush tea, coconut, and rubber trees with mountain views, a large natural swimming pool, spacious AC and Non-AC rooms, and elegant wedding and function halls in Mathugama.",

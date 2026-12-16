@@ -31,7 +31,7 @@ export default function MobileMenu({ currentPath, logoSrc }: MobileMenuProps) {
   }, [isOpen]);
 
   const whatsappUrl = buildWhatsAppLink(
-    "Hello Sanado Garden Hotel, I would like to enquire about rooms, swimming pool, or hall bookings."
+    "Hello Sanoda Garden Hotel, I would like to enquire about rooms, swimming pool, or hall bookings."
   );
 
   const drawer = (
@@ -68,13 +68,13 @@ export default function MobileMenu({ currentPath, logoSrc }: MobileMenuProps) {
                 <span className="h-10 w-10 overflow-hidden rounded-full bg-cream-50 p-1">
                   <img
                     src={logoSrc}
-                    alt="Sanado Garden Hotel Emblem"
+                    alt="Sanoda Garden Hotel Emblem"
                     className="h-full w-full object-contain"
                   />
                 </span>
                 <span className="flex flex-col leading-none">
                   <span className="font-serif text-xl font-semibold uppercase tracking-[0.14em] text-cream-50">
-                    Sanado
+                    Sanoda
                   </span>
                   <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-300">
                     Garden Hotel

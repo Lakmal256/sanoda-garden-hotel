@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SANADO GARDEN HOTEL — CENTRALIZED IMAGE CONFIGURATION
+ * SANODA GARDEN HOTEL — CENTRALIZED IMAGE CONFIGURATION
  * ============================================================================
  *
  * HOW TO ADD OR REPLACE A PHOTO:
@@ -15,7 +15,7 @@
 import type { ImageMetadata } from "astro";
 
 // Branding
-import sanadoEmblem from "../assets/images/branding/sanado-emblem.png";
+import SANODAEmblem from "../assets/images/branding/sanoda-emblem.png";
 import logoMarkSvg from "../assets/images/branding/logo-mark.svg";
 
 // Hero & Exterior
@@ -83,7 +83,7 @@ export interface GalleryItem {
 }
 
 export const brandingImages = {
-  emblem: sanadoEmblem,
+  emblem: SANODAEmblem,
   markSvg: logoMarkSvg,
 };
 
@@ -91,12 +91,12 @@ export const siteImages = {
   hero: {
     homeMain: {
       src: heroPool,
-      alt: "Large outdoor swimming pool at Sanado Garden Hotel surrounded by lush green tropical trees",
+      alt: "Large outdoor swimming pool at Sanoda Garden Hotel surrounded by lush green tropical trees",
       objectPosition: "center 45%",
     },
     roomsBanner: {
       src: roomAcWide,
-      alt: "Spacious air-conditioned guest room at Sanado Garden Hotel",
+      alt: "Spacious air-conditioned guest room at Sanoda Garden Hotel",
       objectPosition: "center center",
     },
     poolBanner: {
@@ -106,19 +106,19 @@ export const siteImages = {
     },
     eventsBanner: {
       src: weddingBanquet,
-      alt: "Sanado Garden Hotel wedding and function hall arranged for a celebration",
+      alt: "Sanoda Garden Hotel wedding and function hall arranged for a celebration",
       objectPosition: "center center",
     },
     contactBanner: {
       src: heroExterior,
-      alt: "Sanado Garden Hotel exterior entrance framed by green trees and stone walls",
+      alt: "Sanoda Garden Hotel exterior entrance framed by green trees and stone walls",
       objectPosition: "center center",
     },
   },
   about: {
     primary: {
       src: gardenExterior,
-      alt: "Sanado Garden Hotel main building nestled among mature garden trees",
+      alt: "Sanoda Garden Hotel main building nestled among mature garden trees",
     },
     secondary: {
       src: heroEntrance,
@@ -140,7 +140,7 @@ export const siteImages = {
     },
     acAngle: {
       src: roomAcAngle,
-      alt: "Bright interior view of an air-conditioned room at Sanado Garden Hotel",
+      alt: "Bright interior view of an air-conditioned room at Sanoda Garden Hotel",
     },
   },
   pool: {
@@ -188,7 +188,7 @@ export const siteImages = {
   garden: {
     primary: {
       src: gardenExterior,
-      alt: "Outdoor stone terrace and green garden surrounding Sanado Garden Hotel",
+      alt: "Outdoor stone terrace and green garden surrounding Sanoda Garden Hotel",
     },
     poolside: {
       src: gardenPoolside,
@@ -202,7 +202,7 @@ export const siteImages = {
     },
     canopy: {
       src: natureCanopy,
-      alt: "Green tropical canopy and open sky around Sanado Garden Hotel",
+      alt: "Green tropical canopy and open sky around Sanoda Garden Hotel",
     },
   },
 } satisfies Record<string, Record<string, SiteImage>>;
@@ -245,7 +245,7 @@ export const galleryImages: GalleryItemSource[] = [
   {
     id: "garden-1",
     image: gardenExterior,
-    alt: "Sanado Garden Hotel exterior and outdoor stone terrace",
+    alt: "Sanoda Garden Hotel exterior and outdoor stone terrace",
     caption: "Shaded outdoor garden and hotel entrance terrace",
     category: "Garden",
   },
@@ -280,7 +280,7 @@ export const galleryImages: GalleryItemSource[] = [
   {
     id: "surroundings-1",
     image: natureCanopy,
-    alt: "Tropical trees and sky surrounding Sanado Garden Hotel",
+    alt: "Tropical trees and sky surrounding Sanoda Garden Hotel",
     caption: "Lush greenery, coconut palms, and open tropical skies",
     category: "Surroundings",
   },
