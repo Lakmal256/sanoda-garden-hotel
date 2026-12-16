@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-forest-900: #173326;
+  --color-forest-800: #1f4433;
+  --color-sage-400: #7d9b84;
+  --color-cream-100: #faf7f2;
+  --color-cream-200: #f3ede2;
+  --color-gold-500: #b89650;
+  --color-charcoal-900: #1f1d1a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf7f2;
+    color: #1f1d1a;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-600;
+  }
+
+  .eyebrow-light {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-300;
+  }
+
+  .section-heading {
+    @apply font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-[1.12];
+  }
+
+  .section-heading-light {
+    @apply font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-cream-50 leading-[1.12];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest-900 px-7 py-3.5 text-sm font-medium tracking-wide text-cream-50 transition-all duration-300 hover:bg-forest-800 hover:shadow-elevated active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-100;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-forest-950 transition-all duration-300 hover:bg-gold-400 hover:shadow-gold active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-900;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-50/45 bg-cream-50/10 px-7 py-3.5 text-sm font-medium tracking-wide text-cream-50 backdrop-blur-sm transition-all duration-300 hover:border-cream-50 hover:bg-cream-50/20 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest-900/25 bg-transparent px-7 py-3.5 text-sm font-medium tracking-wide text-forest-900 transition-all duration-300 hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-900;
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="fade"] {
+  transform: none;
+}
+
+[data-reveal="left"] {
+  transform: translateX(-24px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(24px);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-fade-up,
+  .animate-gentle-zoom {
+    animation: none !important;
+  }
+}

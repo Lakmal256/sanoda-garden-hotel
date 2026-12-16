@@ -1,126 +1,193 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { navigationItems, hotelInfo, buildWhatsAppLink } from "../../data/hotel";
 
-export default function MobileMenu() {
-  const [menuExpanded, setMenuExpanded] = useState(false);
+interface MobileMenuProps {
+  currentPath: string;
+  logoSrc: string;
+}
 
-  function toggleMenu() {
-    setMenuExpanded((val) => !val);
-  }
+export default function MobileMenu({ currentPath, logoSrc }: MobileMenuProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
+
+  const whatsappUrl = buildWhatsAppLink(
+    "Hello Sanoda Garden Hotel, I would like to enquire about rooms, swimming pool, or hall bookings."
+  );
+
+  const drawer = (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          <motion.div
+            key="backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 z-[90] bg-forest-950/65 backdrop-blur-sm"
+          />
+
+          <motion.aside
+            key="drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", stiffness: 320, damping: 32 }}
+            className="fixed inset-y-0 right-0 z-[100] flex h-[100dvh] w-full max-w-sm flex-col bg-forest-950 text-cream-50 shadow-2xl"
+          >
+            <div className="flex shrink-0 items-center justify-between border-b border-cream-50/10 px-6 py-5">
+              <a
+                href="/"
+                onClick={() => setIsOpen(false)}
+                className="inline-flex items-center gap-3"
+              >
+                <span className="h-10 w-10 overflow-hidden rounded-full bg-cream-50 p-1">
+                  <img
+                    src={logoSrc}
+                    alt="Sanoda Garden Hotel Emblem"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+                <span className="flex flex-col leading-none">
+                  <span className="font-serif text-xl font-semibold uppercase tracking-[0.14em] text-cream-50">
+                    Sanoda
+                  </span>
+                  <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-300">
+                    Garden Hotel
+                  </span>
+                </span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-cream-50/20 text-cream-50 transition hover:bg-cream-50/10"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto px-6 py-8">
+              <ul className="space-y-2">
+                {navigationItems.map((item, idx) => {
+                  const isActive =
+                    item.href === "/"
+                      ? currentPath === "/"
+                      : currentPath.startsWith(item.href);
+
+                  return (
+                    <motion.li
+                      key={item.href}
+                      initial={{ opacity: 0, x: 16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.05 * idx, duration: 0.25 }}
+                    >
+                      <a
+                        href={item.href}
+                        onClick={() => setIsOpen(false)}
+                        className={`flex items-center justify-between rounded-2xl px-4 py-3.5 font-serif text-2xl transition ${
+                          isActive
+                            ? "bg-forest-800/90 text-gold-300"
+                            : "text-cream-50/90 hover:bg-forest-900 hover:text-cream-50"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {isActive && (
+                          <span className="h-2 w-2 rounded-full bg-gold-400" />
+                        )}
+                      </a>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-8 space-y-3 border-t border-cream-50/10 pt-6">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3.5 text-sm font-semibold text-forest-950 shadow-gold transition hover:bg-gold-400"
+                >
+                  WhatsApp Enquiry
+                </a>
+                <a
+                  href={hotelInfo.phones[0].href}
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-cream-50/25 px-6 py-3 text-sm font-medium text-cream-50 transition hover:bg-cream-50/10"
+                >
+                  Call {hotelInfo.phones[0].display}
+                </a>
+              </div>
+            </nav>
+
+            <div className="shrink-0 border-t border-cream-50/10 px-6 py-5 text-xs text-cream-200/75">
+              <p>{hotelInfo.address.full}</p>
+            </div>
+          </motion.aside>
+        </>
+      )}
+    </AnimatePresence>
+  );
 
   return (
-    <AnimatePresence>
+    <>
       <button
-        onClick={toggleMenu}
-        className="p-4 border-blue-300 rounded-lg border w-fit h-fit hover:bg-white active:bg-gray-50 lg:hidden flex"
+        type="button"
+        onClick={() => setIsOpen(true)}
+        aria-label="Open navigation menu"
+        aria-expanded={isOpen}
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/25 bg-current/5 transition hover:bg-current/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
       >
         <svg
-          width="24"
-          height="24"
+          width="22"
+          height="22"
           viewBox="0 0 24 24"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
         >
-          <g clipPath="url(#clip0_169_497)">
-            <path
-              d="M20 18C20.2549 18.0003 20.5 18.0979 20.6854 18.2728C20.8707 18.4478 20.9822 18.687 20.9972 18.9414C21.0121 19.1958 20.9293 19.4464 20.7657 19.6418C20.6021 19.8373 20.3701 19.9629 20.117 19.993L20 20H4C3.74512 19.9997 3.49997 19.9021 3.31463 19.7272C3.1293 19.5522 3.01777 19.313 3.00283 19.0586C2.98789 18.8042 3.07067 18.5536 3.23426 18.3582C3.39786 18.1627 3.6299 18.0371 3.883 18.007L4 18H20ZM20 11C20.2652 11 20.5196 11.1054 20.7071 11.2929C20.8946 11.4804 21 11.7348 21 12C21 12.2652 20.8946 12.5196 20.7071 12.7071C20.5196 12.8946 20.2652 13 20 13H4C3.73478 13 3.48043 12.8946 3.29289 12.7071C3.10536 12.5196 3 12.2652 3 12C3 11.7348 3.10536 11.4804 3.29289 11.2929C3.48043 11.1054 3.73478 11 4 11H20ZM20 4C20.2652 4 20.5196 4.10536 20.7071 4.29289C20.8946 4.48043 21 4.73478 21 5C21 5.26522 20.8946 5.51957 20.7071 5.70711C20.5196 5.89464 20.2652 6 20 6H4C3.73478 6 3.48043 5.89464 3.29289 5.70711C3.10536 5.51957 3 5.26522 3 5C3 4.73478 3.10536 4.48043 3.29289 4.29289C3.48043 4.10536 3.73478 4 4 4H20Z"
-              fill="white"
-            />
-          </g>
-          <defs>
-            <clipPath id="clip0_169_497">
-              <rect width="20" height="20" fill="white" />
-            </clipPath>
-          </defs>
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h11" />
         </svg>
       </button>
-      <motion.div
-        id="myMenu"
-        className="fixed right-0 top-0 bg-blue3 z-50 flex flex-col"
-        initial={{ width: 0, height: 0 }}
-        animate={
-          menuExpanded
-            ? {
-                width: ["5vw", "100vw"],
-                height: ["5vh", "100vh"],
-                borderBottomLeftRadius: ["50%", 0],
-              }
-            : {}
-        }
-      >
-        <div className="flex  justify-between pt-6">
-          <div>
-            <a href="/">
-              <img
-                src="/assets/images/logo2.png"
-                alt="Logo"
-                className="w-28 pt-5 pl-6"
-              />
-            </a>
-          </div>
-          <div className="flex pr-6 pt-5">
-            <motion.button
-              layoutId="header_menu_togglebtn"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: menuExpanded ? 1 : 0 }}
-              className="closebtn self-center border rounded-md h-fit bg-blue2 text-black p-3 flex justify-center items-center"
-              onClick={() => setMenuExpanded(!menuExpanded)}
-            >
-              <svg
-                width="33"
-                height="33"
-                viewBox="0 0 20 20"
-                fill="white"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M2.53317 19.3334L0.666504 17.4667L8.13317 10.0001L0.666504 2.53341L2.53317 0.666748L9.99984 8.13341L17.4665 0.666748L19.3332 2.53341L11.8665 10.0001L19.3332 17.4667L17.4665 19.3334L9.99984 11.8667L2.53317 19.3334Z"
-                  fill="white"
-                />
-              </svg>
-            </motion.button>
-          </div>
-        </div>
 
-        <div className="container mx-auto overflow-y-auto flex flex-col flex-grow">
-          <ul className="pt-16 text-white font-bold text-2xl flex flex-col items-center gap-8 text-center">
-            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
-              <a href="/">Home</a>
-            </li>
-            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
-              <a href="/pool">Swimming Pool</a>
-            </li>
-            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
-              <a href="/rooms">Rooms</a>
-            </li>
-
-            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
-              <a href="/wedding">Events</a>
-            </li>
-            <li className="hover:bg-yellow-600 hover:text-white rounded-lg px-4 py-2 h-fit">
-              <a href="/contact">Contact us</a>
-            </li>
-          </ul>
-          <div className="pt-32">
-            <div className="text-white text-center font-medium text-2xl">
-              Follow Us
-            </div>
-            <div className="justify-center flex gap-x-16 pt-10">
-              <a href="#">
-                {" "}
-                <img src="/assets/icons/facebook.svg" className="" />
-              </a>
-              <a href="#">
-                {" "}
-                <img src="/assets/icons/tiktok.svg" className="" />
-              </a>
-              <a href="#">
-                <img src="/assets/icons/instagram.svg" className="" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </AnimatePresence>
+      {mounted && createPortal(drawer, document.body)}
+    </>
   );
 }

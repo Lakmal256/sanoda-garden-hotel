@@ -1,29 +1,175 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import HeaderBar from "../components/HeaderBar.astro";
-import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import PackagesShowcase from "../components/PackagesShowcase";
+import { siteImages } from "../data/images";
+import { hotelInfo, buildWhatsAppLink } from "../data/hotel";
+
+const weddingWhatsapp = buildWhatsAppLink(
+  "Hello Sanoda Garden Hotel, I would like to enquire about booking the Large Wedding Hall."
+);
+const functionWhatsapp = buildWhatsAppLink(
+  "Hello Sanoda Garden Hotel, I would like to enquire about booking the Function Hall for an event."
+);
 ---
 
-<Layout title="Sanoda Garden Hotel">
-  <main class="">
-    <section
-      class="lg:bg-[url('/assets/images/main_door.webp')] bg-[url('/assets/images/main_door_mobile.webp')] bg-cover"
-    >
-      <HeaderBar />
-      <div class="font-Inter container mx-auto">
-        <h1
-          class="text-white pt-40 pb-96 lg:px-20 px-6 lg:text-5xl text-3xl lg:text-left text-center"
-        >
-          Welcome to
-          <br /><span class="lg:text-9xl text-6xl font-bold uppercase"
-            >Sanoda
-          </span>
-          <br /><span class="lg:text-6xl tracking-widest">Garden Hotel</span>
-        </h1>
+<Layout
+  title={`Wedding & Function Halls — ${hotelInfo.name}`}
+  description="Celebrate weddings, parties, and corporate functions at Sanoda Garden Hotel's large wedding hall and versatile function hall in Mathugama."
+>
+  <PageHero
+    eyebrow="Events & Celebrations"
+    title="Timeless Weddings &amp; Memorable Gatherings"
+    subtitle="From grand wedding receptions to intimate family celebrations and corporate functions, our halls pair generous indoor space with lush outdoor garden beauty."
+    image={siteImages.hero.eventsBanner}
+    breadcrumb="Events & Halls"
+  />
+
+  <!-- Large Wedding Hall -->
+  <section id="wedding-hall" class="py-20 sm:py-24">
+    <div class="container">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7" data-reveal="left">
+          <div class="overflow-hidden rounded-3xl shadow-soft sm:col-span-2">
+            <Image
+              src={siteImages.weddingHall.primary.src}
+              alt={siteImages.weddingHall.primary.alt}
+              widths={[700, 1200]}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              class="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+          <div class="overflow-hidden rounded-2xl shadow-soft">
+            <Image
+              src={siteImages.weddingHall.stage.src}
+              alt={siteImages.weddingHall.stage.alt}
+              widths={[450, 750]}
+              sizes="(max-width: 1024px) 50vw, 28vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div class="overflow-hidden rounded-2xl shadow-soft">
+            <Image
+              src={siteImages.functionHall.entrance.src}
+              alt={siteImages.functionHall.entrance.alt}
+              widths={[450, 750]}
+              sizes="(max-width: 1024px) 50vw, 28vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-5 lg:col-span-5" data-reveal="right">
+          <p class="eyebrow">Grand Wedding Venue</p>
+          <h2 class="section-heading">Large Wedding Hall</h2>
+          <p class="text-base leading-relaxed text-charcoal-600">
+            Create lasting memories in our expansive wedding hall, thoughtfully
+            laid out for traditional and modern Sri Lankan wedding receptions
+            and homecomings. With dressed banquet tables, customizable floral
+            and lighting setups, and scenic outdoor garden backdrops for couple
+            portraits, every detail comes together seamlessly.
+          </p>
+          <ul class="space-y-2.5 text-sm text-charcoal-800">
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Spacious capacity for large wedding receptions (350+ guests)
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Dedicated ceremonial stage, ambient lighting &amp; dressed seating
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Outdoor garden photo spots &amp; spacious guest parking
+            </li>
+          </ul>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href={weddingWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Enquire Wedding Hall
+            </a>
+            <a href="#hall-packages" class="btn-outline-dark">
+              See Packages
+            </a>
+          </div>
+        </div>
       </div>
-    </section>
-    <footer>
-      <Footer />
-    </footer>
-  </main>
+    </div>
+  </section>
+
+  <!-- Function Hall (Dedicated Section) -->
+  <section id="function-hall" class="bg-sage-50 py-20 sm:py-24">
+    <div class="container">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-5" data-reveal="left">
+          <p class="eyebrow">Events &amp; Corporate Venue</p>
+          <h2 class="section-heading">Versatile Function Hall</h2>
+          <p class="text-base leading-relaxed text-charcoal-600">
+            Ideal for birthday celebrations, engagements, family get-togethers,
+            community events, and corporate meetings, our function hall adapts
+            smoothly to your guest count and layout preferences.
+          </p>
+          <ul class="space-y-2.5 text-sm text-charcoal-800">
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Flexible seating layouts for 50 to 200 guests
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Suitable for private parties &amp; corporate functions
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+              Optional overnight rooms &amp; poolside access for guests
+            </li>
+          </ul>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href={functionWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Enquire Function Hall
+            </a>
+            <a href="/contact" class="btn-outline-dark">
+              Schedule a Visit
+            </a>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl shadow-soft lg:col-span-7" data-reveal="right">
+          <Image
+            src={siteImages.functionHall.primary.src}
+            alt={siteImages.functionHall.primary.alt}
+            widths={[700, 1200]}
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            class="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hall Packages -->
+  <section id="hall-packages" class="py-20 sm:py-24">
+    <div class="container">
+      <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+        <p class="eyebrow justify-center">Wedding &amp; Function Packages</p>
+        <h2 class="section-heading mt-3">
+          Tailored Celebration Packages
+        </h2>
+        <p class="mt-4 text-base text-charcoal-600">
+          Review our three sample event hall packages and connect with our team
+          to arrange a hall tour and custom quote.
+        </p>
+      </div>
+      <PackagesShowcase client:visible initialCategory="halls" showTabs={false} />
+    </div>
+  </section>
 </Layout>

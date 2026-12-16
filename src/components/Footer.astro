@@ -1,37 +1,140 @@
-<footer class="bg-blue3 py-20">
-  <div
-    class="grid md:grid-cols-4 container mx-auto items-center text-white md:text-left text-center place-items-center gap-y-4"
-  >
-    <div>
-      <a href="/">
-        <img src="/assets/images/logo2.png" alt="Logo" class="w-20" />
-      </a>
-    </div>
-    <div class="">
-      <a href="/contact" class="font-bold">Contact Us</a>
-      <h4 class="py-2">
-        Sanoda Garden Hotel <br />
-        Alimunadeniya, Yatadolawatta,<br />
-        Mathugama. <br />
-      </h4>
-      <h4>077-8536013</h4>
-      <h4>071-0448341</h4>
-    </div>
-    <div class="">
-      <h4 class="py-2 font-bold">Find Us</h4>
+---
+import BrandLogo from "./BrandLogo.astro";
+import { hotelInfo, navigationItems, buildWhatsAppLink } from "../data/hotel";
 
-      <a href="#" class="flex gap-2">
-        <img src="/assets/icons/facebook.svg" alt="Facebook" class="w-6" />
-        Facebook
-      </a>
-      <a href="#" class="flex gap-2 py-2">
-        <img src="/assets/icons/tiktok.svg" alt="tiktok" class="w-6" />
-        Tiktok
-      </a>
-      <a href="#" class="flex gap-2">
-        <img src="/assets/icons/instagram.svg" alt="instergram" class="w-6" />
-        Instergram
-      </a>
+const year = new Date().getFullYear();
+const whatsappHref = buildWhatsAppLink(
+  "Hello Sanoda Garden Hotel, I would like to enquire about a booking."
+);
+---
+
+<footer class="bg-forest-950 text-cream-200">
+  <div class="h-px w-full bg-gradient-to-r from-transparent via-gold-500/40 to-transparent"></div>
+
+  <div class="container py-16 lg:py-20">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-5">
+        <BrandLogo variant="light" size="lg" />
+        <p class="max-w-sm text-sm leading-relaxed text-cream-200/80">
+          {hotelInfo.description}
+        </p>
+        <div class="flex items-center gap-3 pt-1">
+          {
+            hotelInfo.socials.map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-cream-50/15 bg-forest-900/80 transition hover:border-gold-400/60 hover:bg-forest-800"
+              >
+                <img
+                  src={social.icon}
+                  alt={social.name}
+                  class="h-4 w-4 opacity-90"
+                  loading="lazy"
+                />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Explore Column -->
+      <div class="lg:col-span-2 space-y-4">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
+          Explore
+        </h3>
+        <ul class="space-y-3 text-sm">
+          {
+            navigationItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-cream-200/80 transition hover:text-gold-300"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href="/#gallery"
+              class="text-cream-200/80 transition hover:text-gold-300"
+            >
+              Photo Gallery
+            </a>
+          </li>
+          <li>
+            <a
+              href="/#packages"
+              class="text-cream-200/80 transition hover:text-gold-300"
+            >
+              Packages
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Experiences Column -->
+      <div class="lg:col-span-3 space-y-4">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
+          Experiences
+        </h3>
+        <ul class="space-y-3 text-sm text-cream-200/80">
+          <li><a href="/rooms" class="transition hover:text-gold-300">Spacious AC & Non-AC Rooms</a></li>
+          <li><a href="/pool" class="transition hover:text-gold-300">Large Outdoor Swimming Pool</a></li>
+          <li><a href="/wedding" class="transition hover:text-gold-300">Grand Wedding Hall</a></li>
+          <li><a href="/wedding#function-hall" class="transition hover:text-gold-300">Versatile Function Hall</a></li>
+          <li><a href="/#nature" class="transition hover:text-gold-300">Outdoor Garden & Mountain Views</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="lg:col-span-3 space-y-4">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
+          Visit & Contact
+        </h3>
+        <div class="space-y-3 text-sm text-cream-200/80">
+          <p class="leading-relaxed">
+            {hotelInfo.address.line1},<br />
+            {hotelInfo.address.line2}
+          </p>
+          <div class="space-y-1.5">
+            {
+              hotelInfo.phones.map((phone) => (
+                <div>
+                  <a
+                    href={phone.href}
+                    class="font-medium text-cream-50 transition hover:text-gold-300"
+                  >
+                    {phone.display}
+                  </a>
+                </div>
+              ))
+            }
+          </div>
+          <div class="pt-2">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gold-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold-300 transition hover:bg-gold-500 hover:text-forest-950"
+            >
+              WhatsApp Reservations
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-cream-50/10">
+    <div class="container flex flex-col items-center justify-between gap-3 py-6 text-xs text-cream-200/60 sm:flex-row">
+      <p>&copy; {year} {hotelInfo.name}. All rights reserved.</p>
+      <p>Alimunadeniya, Yatadolawatta, Mathugama</p>
     </div>
   </div>
 </footer>

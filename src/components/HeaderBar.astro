@@ -1,59 +1,129 @@
 ---
+import { getImage } from "astro:assets";
+import BrandLogo from "./BrandLogo.astro";
 import MobileMenu from "./MobileMenu/MobileMenu";
+import { navigationItems, hotelInfo } from "../data/hotel";
+import { brandingImages } from "../data/images";
 
+interface Props {
+  transparentHeader?: boolean;
+}
+
+const { transparentHeader = true } = Astro.props;
 const currentPath = Astro.url.pathname;
+const mobileLogo = await getImage({
+  src: brandingImages.emblem,
+  width: 96,
+  format: "png",
+});
 ---
 
-<div class="lg:px-20 px-6">
-  <div class="container mx-auto py-8 flex justify-between items-center">
-    <div class="xl:col-span-2 col-span-3">
-      <a href="/">
-        <img src="/assets/images/logo2.png" alt="Logo" class="lg:w-32 w-20" />
+<header
+  id="site-header"
+  data-transparent={transparentHeader ? "true" : "false"}
+  class={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+    transparentHeader
+      ? "bg-gradient-to-b from-forest-950/70 via-forest-950/35 to-transparent text-cream-50"
+      : "bg-cream-50/95 text-forest-900 shadow-soft backdrop-blur-md border-b border-sand-200/70"
+  }`}
+>
+  <div class="container flex h-20 items-center justify-between lg:h-24">
+    <div class="header-logo-light">
+      <BrandLogo variant="light" size="md" />
+    </div>
+    <div class="header-logo-dark hidden">
+      <BrandLogo variant="dark" size="md" />
+    </div>
+
+    <nav aria-label="Primary Navigation" class="hidden items-center gap-1 lg:flex">
+      {
+        navigationItems.map((item) => {
+          const isActive =
+            item.href === "/"
+              ? currentPath === "/"
+              : currentPath.startsWith(item.href);
+
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? "page" : undefined}
+              class={`nav-link relative rounded-full px-4 py-2 text-sm font-medium tracking-wide transition-all duration-200 ${
+                isActive ? "is-active font-semibold" : "opacity-90 hover:opacity-100"
+              }`}
+            >
+              {item.label}
+              {isActive && (
+                <span class="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gold-400" />
+              )}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a
+        href={hotelInfo.phones[0].href}
+        class="header-phone text-xs font-medium tracking-wider opacity-90 transition hover:opacity-100"
+      >
+        {hotelInfo.phones[0].display}
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest-950 shadow-gold transition-all duration-300 hover:bg-gold-400 active:scale-[0.98]"
+      >
+        Book / Enquire
       </a>
     </div>
-    <div class="flex flex-grow justify-end text-blue-300">
-      <div class="py-8">
-        <div
-          class="font-medium text-lg text-gray1 leading-6.3 lg:flex hidden justify-items-end gap-x-2"
-        >
-          <a
-            href="/"
-            class={currentPath === "/"
-              ? "bg-yellow-600 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
-              : "hover:bg-yellow-600 hover:text-white rounded-lg px-5 py-2 h-fit"}
-            >Home</a
-          >
-          <a
-            href="/pool"
-            class={currentPath === "/pool"
-              ? "bg-yellow-600 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
-              : "hover:bg-yellow-600 hover:text-white rounded-lg px-5 py-2 h-fit"}
-            >Swimming Pool</a
-          >
-          <a
-            href="/rooms"
-            class={currentPath === "/rooms"
-              ? "bg-yellow-600 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
-              : "hover:bg-yellow-600 hover:text-white rounded-lg px-5 py-2 h-fit"}
-            >Rooms</a
-          >
-          <a
-            href="/wedding"
-            class={currentPath === "/wedding"
-              ? "bg-yellow-600 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
-              : "hover:bg-yellow-600 hover:text-white rounded-lg px-5 py-2 h-fit"}
-            >Events</a
-          >
-          <a
-            href="/contact"
-            class={currentPath === "/contact"
-              ? "bg-yellow-600 hover:text-white text-white rounded-lg px-5 py-2 h-fit"
-              : "hover:bg-yellow-600 hover:text-white rounded-lg px-5 py-2 h-fit"}
-            >Contact us</a
-          >
-        </div>
-      </div>
+
+    <div class="lg:hidden">
+      <MobileMenu
+        client:load
+        currentPath={currentPath}
+        logoSrc={mobileLogo.src}
+      />
     </div>
-    <MobileMenu client:load />
   </div>
-</div>
+</header>
+
+<style>
+  #site-header[data-scrolled="true"] {
+    background: rgba(252, 251, 248, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #173326;
+    box-shadow: 0 10px 30px -12px rgba(23, 51, 38, 0.12);
+    border-bottom: 1px solid rgba(229, 218, 200, 0.75);
+  }
+
+  #site-header[data-scrolled="true"] .header-logo-light,
+  #site-header[data-transparent="false"] .header-logo-light {
+    display: none;
+  }
+
+  #site-header[data-scrolled="true"] .header-logo-dark,
+  #site-header[data-transparent="false"] .header-logo-dark {
+    display: block;
+  }
+
+  #site-header[data-scrolled="true"] .nav-link:hover,
+  #site-header[data-transparent="false"] .nav-link:hover {
+    background-color: rgba(23, 51, 38, 0.06);
+  }
+
+  #site-header[data-scrolled="false"][data-transparent="true"] .nav-link:hover {
+    background-color: rgba(252, 251, 248, 0.12);
+  }
+</style>
+
+<script>
+  const header = document.getElementById("site-header");
+  if (header) {
+    const syncHeader = () => {
+      const scrolled = window.scrollY > 36;
+      header.setAttribute("data-scrolled", scrolled ? "true" : "false");
+    };
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+</script>
