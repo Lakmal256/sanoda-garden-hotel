@@ -10,31 +10,32 @@ export const hotelInfo = {
   description:
     "A peaceful garden retreat surrounded by lush tea, coconut, and rubber trees with mountain views, a large natural swimming pool, spacious AC and Non-AC rooms, and elegant wedding and function halls in Mathugama.",
   address: {
-    line1: "Alimunadeniya, Yatadolawatta",
+    line1: "St. Peter's State, Yatadolawatta",
     line2: "Mathugama, Sri Lanka",
-    full: "Alimunadeniya, Yatadolawatta, Mathugama, Sri Lanka",
+    full: "St. Peter's State, Yatadolawatta, Mathugama, Sri Lanka",
   },
   phones: [
     {
-      display: "077-8536013",
-      href: "tel:+94778536013",
-      label: "Reservations & General Enquiries",
-    },
-    {
       display: "071-0448341",
       href: "tel:+94710448341",
-      label: "Events, Pool & Hall Bookings",
+      label: "Enquiries",
     },
+    {
+      display: "077-8536013",
+      href: "tel:+94778536013",
+      label: "Reservations",
+    }
   ],
-  whatsappNumber: "94778536013",
+  whatsappNumber: "94710448341",
   maps: {
-    embedUrl:
-      "https://maps.google.com/maps?q=Yatadolawatta,%20Mathugama,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed",
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Alimunadeniya+Yatadolawatta+Mathugama+Sri+Lanka",
-  },
+  embedUrl:
+    "https://maps.google.com/maps?q=Sanoda%20Garden%20Hotel%2C%20G3H9%2BMC3%2C%20Alimunadeniya%2C%20Matugama&output=embed",
+
+  directionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=Sanoda%20Garden%20Hotel%2C%20G3H9%2BMC3%2C%20Alimunadeniya%2C%20Matugama",
+},
   socials: [
-    { name: "Facebook", href: "https://facebook.com", icon: "/assets/icons/facebook.svg" },
+    { name: "Facebook", href: "https://www.facebook.com/share/1EQhpSE4jg/", icon: "/assets/icons/facebook.svg" },
     { name: "Instagram", href: "https://instagram.com", icon: "/assets/icons/instagram.svg" },
     { name: "TikTok", href: "https://tiktok.com", icon: "/assets/icons/tiktok.svg" },
   ],

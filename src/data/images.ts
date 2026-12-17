@@ -316,7 +316,7 @@ export const galleryImages: GalleryItemSource[] = [
     id: "surroundings-2",
     image: naturePalms,
     alt: "Natural tree canopy around the hotel grounds",
-    caption: "Peaceful green estate surroundings in Yatadolawatta, Mathugama",
+    caption: "Peaceful green estate surroundings in St. Peter's State, Yatadolawatta",
     category: "Surroundings",
   },
 ];
