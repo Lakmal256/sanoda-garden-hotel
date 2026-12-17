@@ -19,7 +19,6 @@ import SANODAEmblem from "../assets/images/branding/sanoda-emblem.png";
 import logoMarkSvg from "../assets/images/branding/logo-mark.svg";
 
 // Hero & Exterior
-import heroPool from "../assets/images/hero/pool-hero.webp";
 import heroExterior from "../assets/images/hero/hotel-exterior.webp";
 import heroEntrance from "../assets/images/hero/entrance-arch.webp";
 
@@ -28,13 +27,16 @@ import roomAcPrimary from "../assets/images/rooms/ac-room-primary.webp";
 import roomAcWide from "../assets/images/rooms/ac-room-wide.webp";
 import roomAcAngle from "../assets/images/rooms/ac-room-angle.webp";
 import roomNonAc from "../assets/images/rooms/non-ac-room.webp";
+import newRoomPhoto from "../assets/images/new_room.jpg";
+import bathroomPhoto from "../assets/images/bathroom.jpg";
+import acRoomBathroomPhoto from "../assets/images/ac_room_bathroom.jpg";
 
 // Swimming Pool
-import poolPanoramic from "../assets/images/pool/pool-panoramic.webp";
-import poolReflections from "../assets/images/pool/pool-reflections.webp";
-import poolLounge from "../assets/images/pool/pool-lounge.webp";
-import poolWide from "../assets/images/pool/pool-wide.webp";
-import poolSerene from "../assets/images/pool/pool-serene.webp";
+import newPoolLandscapePhoto from "../assets/images/new_pool_landscape.jpg";
+import newPool2Photo from "../assets/images/new_pool_2.jpg";
+import poolGangPhoto from "../assets/images/pool_gang.jpg";
+import poolPortraitPhoto from "../assets/images/pool_portrait.jpg";
+import poolSunnyPhoto from "../assets/images/pool.jpg";
 
 // Wedding Hall
 import weddingBanquet from "../assets/images/wedding-hall/wedding-banquet.webp";
@@ -46,13 +48,11 @@ import functionEntrance from "../assets/images/function-hall/function-entrance.w
 
 // Garden & Surroundings
 import gardenExterior from "../assets/images/garden/garden-exterior.webp";
-import gardenPoolside from "../assets/images/garden/garden-poolside.webp";
+import gardenPoolViewPhoto from "../assets/images/garden_pool_view.jpg";
+import longViewPhoto from "../assets/images/long_view.jpg";
+import landscapePhoto from "../assets/images/landscape.jpg";
 import naturePalms from "../assets/images/surroundings/nature-palms.webp";
 import natureCanopy from "../assets/images/surroundings/nature-canopy.webp";
-
-import newRoomPhoto from "../assets/images/new_room.jpg";
-import bathroomPhoto from "../assets/images/bathroom.jpg";
-import poolSunnyPhoto from "../assets/images/pool.jpg";
 import entrancePhoto from "../assets/images/entrance.jpg";
 import viewPhoto from "../assets/images/view.jpg";
 import backyardPhoto from "../assets/images/backyard.jpg";
@@ -98,8 +98,8 @@ export const brandingImages = {
 export const siteImages = {
   hero: {
     homeMain: {
-      src: heroPool,
-      alt: "Large outdoor swimming pool at Sanoda Garden Hotel surrounded by lush green tropical trees",
+      src: newPoolLandscapePhoto,
+      alt: "Large turquoise outdoor swimming pool at Sanoda Garden Hotel framed by tall palms, green hills, and a poolside pavilion",
       objectPosition: "center 45%",
     },
     roomsBanner: {
@@ -108,9 +108,9 @@ export const siteImages = {
       objectPosition: "center center",
     },
     poolBanner: {
-      src: poolReflections,
-      alt: "Crystal-clear swimming pool reflecting tall palms and tropical greenery",
-      objectPosition: "center 40%",
+      src: newPool2Photo,
+      alt: "Wide outdoor swimming pool reflecting tall palms beneath a rainbow and lush tropical greenery",
+      objectPosition: "center 45%",
     },
     eventsBanner: {
       src: weddingBanquet,
@@ -154,31 +154,31 @@ export const siteImages = {
       src: newRoomPhoto,
       alt: "Warm, spacious air-conditioned guest room with double bed, wooden dressing table, and curtains",
     },
+    acBathroom: {
+      src: acRoomBathroomPhoto,
+      alt: "Modern tiled AC room bathroom with overhead rain shower, handheld shower, stone-pattern walls, and pedestal sink",
+    },
     bathroom: {
       src: bathroomPhoto,
-      alt: "Clean attached guest bathroom with rain shower, handheld shower, tiled walls, and vanity mirror",
+      alt: "Clean attached guest bathroom with shower, tiled walls, sink, and vanity mirror",
     },
   },
   pool: {
     featured: {
-      src: poolPanoramic,
-      alt: "Expansive turquoise swimming pool surrounded by tropical palms and lawn",
+      src: newPoolLandscapePhoto,
+      alt: "Expansive turquoise swimming pool surrounded by tropical palms, green hills, and a shaded pavilion",
     },
     secondary: {
-      src: poolLounge,
-      alt: "Serene poolside view bordered by coconut palms and lush garden foliage",
+      src: newPool2Photo,
+      alt: "Wide emerald swimming pool reflecting palms with a rainbow arching over the tropical garden",
     },
     wide: {
-      src: poolWide,
-      alt: "Wide view of the large swimming pool with lush green backdrop",
+      src: poolGangPhoto,
+      alt: "Friends enjoying a refreshing group swim in the large outdoor pool surrounded by palms",
     },
-    reflections: {
-      src: poolReflections,
-      alt: "Palm trees reflected across the tranquil surface of the swimming pool",
-    },
-    serene: {
-      src: poolSerene,
-      alt: "Quiet morning view across the natural garden swimming pool",
+    portrait: {
+      src: poolPortraitPhoto,
+      alt: "Sunlit poolside lawn and diving deck framed by tall coconut and betel palms against blue skies",
     },
     sunnyView: {
       src: poolSunnyPhoto,
@@ -211,8 +211,8 @@ export const siteImages = {
       alt: "Outdoor stone terrace and green garden surrounding Sanoda Garden Hotel",
     },
     poolside: {
-      src: gardenPoolside,
-      alt: "Shaded garden pavilion and open green lawn beside the swimming pool",
+      src: gardenPoolViewPhoto,
+      alt: "Handcrafted Natural Water Pool wooden arch overlooking the sunny garden lawn, swimming pool, and tropical trees",
     },
   },
   surroundings: {
@@ -243,10 +243,10 @@ export const galleryCategories: GalleryCategory[] = [
  */
 export const galleryImages: GalleryItemSource[] = [
   {
-    id: "pool-1",
-    image: poolPanoramic,
-    alt: "Large swimming pool surrounded by palms and greenery",
-    caption: "Panoramic view of our large garden swimming pool",
+    id: "pool-new-landscape-1",
+    image: newPoolLandscapePhoto,
+    alt: "Large turquoise swimming pool surrounded by palms, green hills, and shaded pavilion",
+    caption: "Panoramic view of our large natural water swimming pool",
     category: "Swimming Pool",
   },
   {
@@ -264,18 +264,46 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Wedding Hall",
   },
   {
-    id: "garden-entrance-1",
-    image: entrancePhoto,
-    alt: "Tree-lined driveway and stone-bordered garden leading to Sanoda Garden Hotel",
-    caption: "Tree-lined garden entrance welcoming guests to Sanoda Garden Hotel",
+    id: "garden-pool-view-1",
+    image: gardenPoolViewPhoto,
+    alt: "Handcrafted Natural Water Pool wooden arch on the green lawn overlooking the swimming pool",
+    caption: "Natural Water Pool garden entrance framed by tropical greenery",
     category: "Garden",
   },
   {
-    id: "pool-sunny-1",
-    image: poolSunnyPhoto,
-    alt: "Sunny view of the large swimming pool bordered by green lawn and tall palm trees",
-    caption: "Sunlit swimming pool surrounded by tropical palms and open lawn",
+    id: "pool-new-2",
+    image: newPool2Photo,
+    alt: "Wide view of the swimming pool reflecting palms beneath a rainbow over the garden",
+    caption: "Tranquil poolside reflections framed by lush palms and open skies",
     category: "Swimming Pool",
+  },
+  // {
+  //   id: "room-ac-bathroom-1",
+  //   image: acRoomBathroomPhoto,
+  //   alt: "Modern tiled AC room bathroom with overhead rain shower and pedestal sink",
+  //   caption: "Modern attached AC room bathroom with rain shower and stone-textured tiles",
+  //   category: "Rooms",
+  // },
+  {
+    id: "surroundings-landscape-1",
+    image: landscapePhoto,
+    alt: "Golden sunset sky glowing over lush coconut palms and green hills surrounding the hotel",
+    caption: "Golden-hour sunset over the coconut groves and hills of Yatadolawatta",
+    category: "Surroundings",
+  },
+  {
+    id: "pool-gang-1",
+    image: poolGangPhoto,
+    alt: "Group of guests enjoying a swim together in the large turquoise outdoor pool",
+    caption: "Lively group day-out at our expansive outdoor swimming pool",
+    category: "Swimming Pool",
+  },
+  {
+    id: "garden-long-view-1",
+    image: longViewPhoto,
+    alt: "Shaded tropical garden footpath lined with lush plants and tall palms leading to the pool",
+    caption: "Peaceful palm-lined garden walkway leading down to the swimming pool",
+    category: "Garden",
   },
   {
     id: "room-nonac-1",
@@ -292,6 +320,13 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Wedding Hall",
   },
   {
+    id: "pool-portrait-1",
+    image: poolPortraitPhoto,
+    alt: "Sunny poolside lawn and ladder deck framed by tall tropical palms",
+    caption: "Sunlit poolside deck bordered by soaring palms and blue skies",
+    category: "Swimming Pool",
+  },
+  {
     id: "surroundings-tea-1",
     image: viewPhoto,
     alt: "Lush green tea plantation and shade trees surrounding the hotel",
@@ -299,19 +334,19 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Surroundings",
   },
   {
-    id: "pool-2",
-    image: poolLounge,
-    alt: "Turquoise swimming pool framed by tropical foliage",
-    caption: "Tranquil poolside sanctuary bordered by green lawns",
+    id: "pool-sunny-1",
+    image: poolSunnyPhoto,
+    alt: "Sunny view of the large swimming pool bordered by green lawn and tall palm trees",
+    caption: "Sunlit swimming pool surrounded by tropical palms and open lawn",
     category: "Swimming Pool",
   },
-  {
-    id: "room-bathroom-1",
-    image: bathroomPhoto,
-    alt: "Attached tiled bathroom with shower and mirror",
-    caption: "Clean attached bathroom with overhead shower and vanity mirror",
-    category: "Rooms",
-  },
+  // {
+  //   id: "room-bathroom-1",
+  //   image: bathroomPhoto,
+  //   alt: "Attached tiled bathroom with shower and mirror",
+  //   caption: "Clean attached bathroom with overhead shower and vanity mirror",
+  //   category: "Rooms",
+  // },
   {
     id: "function-1",
     image: functionEntrance,
@@ -320,18 +355,18 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Function Hall",
   },
   {
+    id: "garden-entrance-1",
+    image: entrancePhoto,
+    alt: "Tree-lined driveway and stone-bordered garden leading to Sanoda Garden Hotel",
+    caption: "Tree-lined garden entrance welcoming guests to Sanoda Garden Hotel",
+    category: "Garden",
+  },
+  {
     id: "garden-backyard-1",
     image: backyardPhoto,
     alt: "Lush tropical backyard garden overlooking the swimming pool",
     caption: "Green backyard garden framed by tropical foliage and poolside views",
     category: "Garden",
-  },
-  {
-    id: "pool-3",
-    image: poolWide,
-    alt: "Wide angle of the large outdoor swimming pool",
-    caption: "Generous swimming pool ideal for families and group day-outs",
-    category: "Swimming Pool",
   },
   {
     id: "room-ac-1",
