@@ -52,8 +52,8 @@ const nonAcWhatsapp = buildWhatsAppLink(
           </div>
           <div class="overflow-hidden rounded-2xl shadow-soft">
             <Image
-              src={siteImages.rooms.bathroom.src}
-              alt={siteImages.rooms.bathroom.alt}
+              src={siteImages.rooms.acBathroom.src}
+              alt={siteImages.rooms.acBathroom.alt}
               widths={[450, 700]}
               sizes="(max-width: 1024px) 50vw, 28vw"
               class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
@@ -140,14 +140,25 @@ const nonAcWhatsapp = buildWhatsAppLink(
           </div>
         </div>
 
-        <div class="overflow-hidden rounded-3xl shadow-soft lg:col-span-7" data-reveal="right">
-          <Image
-            src={siteImages.rooms.nonAc.src}
-            alt={siteImages.rooms.nonAc.alt}
-            widths={[700, 1100]}
-            sizes="(max-width: 1024px) 100vw, 55vw"
-            class="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-          />
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7" data-reveal="right">
+          <div class="overflow-hidden rounded-3xl shadow-soft">
+            <Image
+              src={siteImages.rooms.nonAc.src}
+              alt={siteImages.rooms.nonAc.alt}
+              widths={[550, 900]}
+              sizes="(max-width: 1024px) 100vw, 30vw"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          </div>
+          <div class="overflow-hidden rounded-3xl shadow-soft">
+            <Image
+              src={siteImages.rooms.bathroom.src}
+              alt={siteImages.rooms.bathroom.alt}
+              widths={[550, 900]}
+              sizes="(max-width: 1024px) 100vw, 30vw"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          </div>
         </div>
       </div>
     </div>
