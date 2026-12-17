@@ -55,7 +55,6 @@ import naturePalms from "../assets/images/surroundings/nature-palms.webp";
 import natureCanopy from "../assets/images/surroundings/nature-canopy.webp";
 import entrancePhoto from "../assets/images/entrance.jpg";
 import viewPhoto from "../assets/images/view.jpg";
-import backyardPhoto from "../assets/images/backyard.jpg";
 import frontPhoto from "../assets/images/branding/front.jpg";
 
 export interface SiteImage {
@@ -98,7 +97,7 @@ export const brandingImages = {
 export const siteImages = {
   hero: {
     homeMain: {
-      src: newPoolLandscapePhoto,
+      src: gardenExterior,
       alt: "Large turquoise outdoor swimming pool at Sanoda Garden Hotel framed by tall palms, green hills, and a poolside pavilion",
       objectPosition: "center 45%",
     },
@@ -359,13 +358,6 @@ export const galleryImages: GalleryItemSource[] = [
     image: entrancePhoto,
     alt: "Tree-lined driveway and stone-bordered garden leading to Sanoda Garden Hotel",
     caption: "Tree-lined garden entrance welcoming guests to Sanoda Garden Hotel",
-    category: "Garden",
-  },
-  {
-    id: "garden-backyard-1",
-    image: backyardPhoto,
-    alt: "Lush tropical backyard garden overlooking the swimming pool",
-    caption: "Green backyard garden framed by tropical foliage and poolside views",
     category: "Garden",
   },
   {
