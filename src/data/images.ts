@@ -237,6 +237,7 @@ export const galleryCategories: GalleryCategory[] = [
 
 /**
  * Gallery items resolved via Astro's `getImage()` for guaranteed optimization.
+ * Every entry is a unique photograph (no duplicates).
  * Add new photos here after importing them above.
  */
 export const galleryImages: GalleryItemSource[] = [
@@ -248,10 +249,10 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Swimming Pool",
   },
   {
-    id: "room-ac-1",
-    image: roomAcWide,
-    alt: "Spacious air-conditioned guest room",
-    caption: "Spacious Air-Conditioned Room with warm timber accents",
+    id: "room-new-1",
+    image: newRoomPhoto,
+    alt: "Warm, spacious air-conditioned guest room with double bed and wooden furnishings",
+    caption: "Refreshed Air-Conditioned Guest Room with cozy bedding and garden window",
     category: "Rooms",
   },
   {
@@ -262,17 +263,17 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Wedding Hall",
   },
   {
-    id: "garden-1",
-    image: gardenExterior,
-    alt: "Sanoda Garden Hotel exterior and outdoor stone terrace",
-    caption: "Shaded outdoor garden and hotel entrance terrace",
+    id: "garden-entrance-1",
+    image: entrancePhoto,
+    alt: "Tree-lined driveway and stone-bordered garden leading to Sanoda Garden Hotel",
+    caption: "Tree-lined garden entrance welcoming guests to Sanoda Garden Hotel",
     category: "Garden",
   },
   {
-    id: "pool-2",
-    image: poolLounge,
-    alt: "Turquoise swimming pool framed by tropical foliage",
-    caption: "Tranquil poolside sanctuary bordered by green lawns",
+    id: "pool-sunny-1",
+    image: poolSunnyPhoto,
+    alt: "Sunny view of the large swimming pool bordered by green lawn and tall palm trees",
+    caption: "Sunlit swimming pool surrounded by tropical palms and open lawn",
     category: "Swimming Pool",
   },
   {
@@ -290,60 +291,18 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Wedding Hall",
   },
   {
-    id: "function-1",
-    image: functionEntrance,
-    alt: "Carved wooden double entrance doors with golden arch",
-    caption: "Ceremonial timber entrance leading into the celebration hall",
-    category: "Function Hall",
-  },
-  {
-    id: "surroundings-1",
-    image: natureCanopy,
-    alt: "Tropical trees and sky surrounding Sanoda Garden Hotel",
-    caption: "Lush greenery, coconut palms, and open tropical skies",
+    id: "surroundings-tea-1",
+    image: viewPhoto,
+    alt: "Lush green tea plantation and shade trees surrounding the hotel",
+    caption: "Vibrant tea estate and natural greenery bordering Sanoda Garden Hotel",
     category: "Surroundings",
   },
   {
-    id: "pool-3",
-    image: poolWide,
-    alt: "Wide angle of the large outdoor swimming pool",
-    caption: "Generous swimming pool ideal for families and group day-outs",
+    id: "pool-2",
+    image: poolLounge,
+    alt: "Turquoise swimming pool framed by tropical foliage",
+    caption: "Tranquil poolside sanctuary bordered by green lawns",
     category: "Swimming Pool",
-  },
-  {
-    id: "room-ac-2",
-    image: roomAcPrimary,
-    alt: "Air-conditioned comfort room interior",
-    caption: "Comfort AC Room featuring generous floor space",
-    category: "Rooms",
-  },
-  {
-    id: "function-2",
-    image: functionBanquet,
-    alt: "Function hall configured for banquets and gatherings",
-    caption: "Flexible Function Hall setup for parties and corporate events",
-    category: "Function Hall",
-  },
-  {
-    id: "garden-2",
-    image: gardenPoolside,
-    alt: "Poolside garden pavilion and lawn",
-    caption: "Poolside garden pavilion surrounded by tropical trees",
-    category: "Garden",
-  },
-  {
-    id: "surroundings-2",
-    image: naturePalms,
-    alt: "Natural tree canopy around the hotel grounds",
-    caption: "Peaceful green estate surroundings in St. Peter's State, Yatadolawatta",
-    category: "Surroundings",
-  },
-  {
-    id: "room-new-1",
-    image: newRoomPhoto,
-    alt: "Warm, spacious air-conditioned guest room with double bed and wooden furnishings",
-    caption: "Refreshed Air-Conditioned Guest Room with cozy bedding and garden window",
-    category: "Rooms",
   },
   {
     id: "room-bathroom-1",
@@ -353,18 +312,11 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Rooms",
   },
   {
-    id: "pool-sunny-1",
-    image: poolSunnyPhoto,
-    alt: "Sunny view of the large swimming pool bordered by green lawn and tall palm trees",
-    caption: "Sunlit swimming pool surrounded by tropical palms and open lawn",
-    category: "Swimming Pool",
-  },
-  {
-    id: "garden-entrance-1",
-    image: entrancePhoto,
-    alt: "Tree-lined driveway and stone-bordered garden leading to Sanoda Garden Hotel",
-    caption: "Tree-lined garden entrance welcoming guests to Sanoda Garden Hotel",
-    category: "Garden",
+    id: "function-1",
+    image: functionEntrance,
+    alt: "Carved wooden double entrance doors with golden arch",
+    caption: "Ceremonial timber entrance leading into the celebration hall",
+    category: "Function Hall",
   },
   {
     id: "garden-backyard-1",
@@ -374,10 +326,24 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Garden",
   },
   {
-    id: "surroundings-tea-1",
-    image: viewPhoto,
-    alt: "Lush green tea plantation and shade trees surrounding the hotel",
-    caption: "Vibrant tea estate and natural greenery bordering Sanoda Garden Hotel",
-    category: "Surroundings",
+    id: "pool-3",
+    image: poolWide,
+    alt: "Wide angle of the large outdoor swimming pool",
+    caption: "Generous swimming pool ideal for families and group day-outs",
+    category: "Swimming Pool",
+  },
+  {
+    id: "room-ac-1",
+    image: roomAcWide,
+    alt: "Spacious air-conditioned guest room",
+    caption: "Spacious Air-Conditioned Room with warm timber accents",
+    category: "Rooms",
+  },
+  {
+    id: "garden-1",
+    image: gardenExterior,
+    alt: "Sanoda Garden Hotel exterior and outdoor stone terrace",
+    caption: "Shaded outdoor garden and hotel entrance terrace",
+    category: "Garden",
   },
 ];
