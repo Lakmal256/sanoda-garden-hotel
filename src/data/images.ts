@@ -50,6 +50,13 @@ import gardenPoolside from "../assets/images/garden/garden-poolside.webp";
 import naturePalms from "../assets/images/surroundings/nature-palms.webp";
 import natureCanopy from "../assets/images/surroundings/nature-canopy.webp";
 
+import newRoomPhoto from "../assets/images/new_room.jpg";
+import bathroomPhoto from "../assets/images/bathroom.jpg";
+import poolSunnyPhoto from "../assets/images/pool.jpg";
+import entrancePhoto from "../assets/images/entrance.jpg";
+import viewPhoto from "../assets/images/view.jpg";
+import backyardPhoto from "../assets/images/backyard.jpg";
+
 export interface SiteImage {
   src: ImageMetadata;
   alt: string;
@@ -142,6 +149,14 @@ export const siteImages = {
       src: roomAcAngle,
       alt: "Bright interior view of an air-conditioned room at Sanoda Garden Hotel",
     },
+    newRoom: {
+      src: newRoomPhoto,
+      alt: "Warm, spacious air-conditioned guest room with double bed, wooden dressing table, and curtains",
+    },
+    bathroom: {
+      src: bathroomPhoto,
+      alt: "Clean attached guest bathroom with rain shower, handheld shower, tiled walls, and vanity mirror",
+    },
   },
   pool: {
     featured: {
@@ -163,6 +178,10 @@ export const siteImages = {
     serene: {
       src: poolSerene,
       alt: "Quiet morning view across the natural garden swimming pool",
+    },
+    sunnyView: {
+      src: poolSunnyPhoto,
+      alt: "Large outdoor swimming pool under sunny blue skies framed by lush green lawn and tall palms",
     },
   },
   weddingHall: {
@@ -218,6 +237,7 @@ export const galleryCategories: GalleryCategory[] = [
 
 /**
  * Gallery items resolved via Astro's `getImage()` for guaranteed optimization.
+ * Every entry is a unique photograph (no duplicates).
  * Add new photos here after importing them above.
  */
 export const galleryImages: GalleryItemSource[] = [
@@ -229,10 +249,10 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Swimming Pool",
   },
   {
-    id: "room-ac-1",
-    image: roomAcWide,
-    alt: "Spacious air-conditioned guest room",
-    caption: "Spacious Air-Conditioned Room with warm timber accents",
+    id: "room-new-1",
+    image: newRoomPhoto,
+    alt: "Warm, spacious air-conditioned guest room with double bed and wooden furnishings",
+    caption: "Refreshed Air-Conditioned Guest Room with cozy bedding and garden window",
     category: "Rooms",
   },
   {
@@ -243,17 +263,17 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Wedding Hall",
   },
   {
-    id: "garden-1",
-    image: gardenExterior,
-    alt: "Sanoda Garden Hotel exterior and outdoor stone terrace",
-    caption: "Shaded outdoor garden and hotel entrance terrace",
+    id: "garden-entrance-1",
+    image: entrancePhoto,
+    alt: "Tree-lined driveway and stone-bordered garden leading to Sanoda Garden Hotel",
+    caption: "Tree-lined garden entrance welcoming guests to Sanoda Garden Hotel",
     category: "Garden",
   },
   {
-    id: "pool-2",
-    image: poolLounge,
-    alt: "Turquoise swimming pool framed by tropical foliage",
-    caption: "Tranquil poolside sanctuary bordered by green lawns",
+    id: "pool-sunny-1",
+    image: poolSunnyPhoto,
+    alt: "Sunny view of the large swimming pool bordered by green lawn and tall palm trees",
+    caption: "Sunlit swimming pool surrounded by tropical palms and open lawn",
     category: "Swimming Pool",
   },
   {
@@ -271,6 +291,27 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Wedding Hall",
   },
   {
+    id: "surroundings-tea-1",
+    image: viewPhoto,
+    alt: "Lush green tea plantation and shade trees surrounding the hotel",
+    caption: "Vibrant tea estate and natural greenery bordering Sanoda Garden Hotel",
+    category: "Surroundings",
+  },
+  {
+    id: "pool-2",
+    image: poolLounge,
+    alt: "Turquoise swimming pool framed by tropical foliage",
+    caption: "Tranquil poolside sanctuary bordered by green lawns",
+    category: "Swimming Pool",
+  },
+  {
+    id: "room-bathroom-1",
+    image: bathroomPhoto,
+    alt: "Attached tiled bathroom with shower and mirror",
+    caption: "Clean attached bathroom with overhead shower and vanity mirror",
+    category: "Rooms",
+  },
+  {
     id: "function-1",
     image: functionEntrance,
     alt: "Carved wooden double entrance doors with golden arch",
@@ -278,11 +319,11 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Function Hall",
   },
   {
-    id: "surroundings-1",
-    image: natureCanopy,
-    alt: "Tropical trees and sky surrounding Sanoda Garden Hotel",
-    caption: "Lush greenery, coconut palms, and open tropical skies",
-    category: "Surroundings",
+    id: "garden-backyard-1",
+    image: backyardPhoto,
+    alt: "Lush tropical backyard garden overlooking the swimming pool",
+    caption: "Green backyard garden framed by tropical foliage and poolside views",
+    category: "Garden",
   },
   {
     id: "pool-3",
@@ -292,31 +333,17 @@ export const galleryImages: GalleryItemSource[] = [
     category: "Swimming Pool",
   },
   {
-    id: "room-ac-2",
-    image: roomAcPrimary,
-    alt: "Air-conditioned comfort room interior",
-    caption: "Comfort AC Room featuring generous floor space",
+    id: "room-ac-1",
+    image: roomAcWide,
+    alt: "Spacious air-conditioned guest room",
+    caption: "Spacious Air-Conditioned Room with warm timber accents",
     category: "Rooms",
   },
   {
-    id: "function-2",
-    image: functionBanquet,
-    alt: "Function hall configured for banquets and gatherings",
-    caption: "Flexible Function Hall setup for parties and corporate events",
-    category: "Function Hall",
-  },
-  {
-    id: "garden-2",
-    image: gardenPoolside,
-    alt: "Poolside garden pavilion and lawn",
-    caption: "Poolside garden pavilion surrounded by tropical trees",
+    id: "garden-1",
+    image: gardenExterior,
+    alt: "Sanoda Garden Hotel exterior and outdoor stone terrace",
+    caption: "Shaded outdoor garden and hotel entrance terrace",
     category: "Garden",
-  },
-  {
-    id: "surroundings-2",
-    image: naturePalms,
-    alt: "Natural tree canopy around the hotel grounds",
-    caption: "Peaceful green estate surroundings in St. Peter's State, Yatadolawatta",
-    category: "Surroundings",
   },
 ];
