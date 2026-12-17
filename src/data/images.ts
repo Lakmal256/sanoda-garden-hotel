@@ -56,6 +56,7 @@ import poolSunnyPhoto from "../assets/images/pool.jpg";
 import entrancePhoto from "../assets/images/entrance.jpg";
 import viewPhoto from "../assets/images/view.jpg";
 import backyardPhoto from "../assets/images/backyard.jpg";
+import frontPhoto from "../assets/images/branding/front.jpg";
 
 export interface SiteImage {
   src: ImageMetadata;
@@ -124,8 +125,8 @@ export const siteImages = {
   },
   about: {
     primary: {
-      src: gardenExterior,
-      alt: "Sanoda Garden Hotel main building nestled among mature garden trees",
+      src: frontPhoto,
+      alt: "Front view of Sanoda Garden Hotel framed by lush green tea bushes, stone garden beds, and mature tropical trees",
     },
     secondary: {
       src: heroEntrance,
