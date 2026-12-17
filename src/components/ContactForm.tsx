@@ -156,7 +156,7 @@ export default function ContactForm() {
               min="1"
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
-              placeholder="e.g. 4"
+              placeholder="e.g. 2"
               className="w-full rounded-xl border border-sand-300 bg-white px-4 py-3 text-sm text-charcoal-900 placeholder:text-charcoal-500/60 focus:border-forest-800 focus:outline-none focus:ring-2 focus:ring-forest-900/15"
             />
           </div>
